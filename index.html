@@ -240,7 +240,9 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: .00
 .opcoes legend { font: 600 .72rem var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
 .opcoes label { display: grid; gap: 4px; font-size: .8rem; color: var(--silver); }
 .opcoes select { font: inherit; font-size: .92rem; color: inherit; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 7px 9px; min-width: 0; }
-.opcoes select option { color: #111; }
+.opcoes select { color-scheme: dark; }
+.opcoes select option { background: #161a28; color: #f1ede4; }
+.opcoes select option:checked { background: #3a3220; color: #f4d27a; }
 .buy-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 .fantasma { pointer-events: none; }
 .ficha h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.08; }
@@ -330,7 +332,7 @@ footer p { margin: 0; max-width: 72ch; }
       RAZAN <span>Studio</span>
     </a>
     <nav aria-label="Seções">
-      <a href="#catalogo">Vitrine</a>
+      <a href="#chips">Vitrine</a>
       <a href="#oficina">Oficina</a>
       <a href="#como">Como encomendar</a>
       <a href="#contato">Contato</a>
@@ -349,10 +351,10 @@ footer p { margin: 0; max-width: 72ch; }
         <h1 id="t-hero">Entre a razão e o <em>extraordinário.</em></h1>
         <p class="sub">Desenhamos, imprimimos e damos acabamento a cada peça aqui, camada por camada.</p>
         <div class="actions">
-          <a class="btn" href="#catalogo">Entrar na vitrine</a>
+          <a class="btn" href="#chips">Entrar na vitrine</a>
           <a class="btn ghost" id="hero-wa" href="#contato" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
-        <a class="dia painel" id="dia" href="#catalogo" hidden>
+        <a class="dia painel" id="dia" href="#chips" hidden>
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
@@ -384,7 +386,7 @@ footer p { margin: 0; max-width: 72ch; }
         </svg>
       </div>
     </div>
-    <a class="scroll-hint" href="#catalogo">Role para entrar na vitrine</a>
+    <a class="scroll-hint" href="#chips">Role para entrar na vitrine</a>
   </section>
 
   <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
@@ -392,7 +394,7 @@ footer p { margin: 0; max-width: 72ch; }
       <div class="sec-head rv">
         <p class="rotulo">Vitrine</p>
         <h2 id="t-cat">Peças feitas camada por camada</h2>
-        <p class="lede">Tudo é criação própria da RAZAN, impresso em PLA. Gire o quadro em 360°, veja uma simulação na parede e monte sua encomenda. As imagens são prévias geradas a partir da arte; fotos das peças prontas entram em breve. Produção sob encomenda: o prazo é confirmado junto com o pedido.</p>
+        <p class="lede">Criação própria da RAZAN, impressa em PLA. Gire o quadro, veja na parede e monte sua encomenda.</p>
         <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div>
       </div>
       <div class="palco rv">
@@ -1430,6 +1432,8 @@ document.addEventListener("visibilitychange", () => {
 });
 // Garantia: se a aba abrir em segundo plano ou o laço travar, a abertura aparece mesmo assim.
 setTimeout(() => { if (!saltoFim) pularSalto(); revelarAbertura(); }, DUR_SALTO + 1500);
+// O texto da capa não espera o salto terminar: aparece em ~1,2 s (antes levava até ~5 s em máquina lenta).
+setTimeout(revelarAbertura, 1200);
 if (!warp) revelarAbertura();
 
 try { filtro = localStorage.getItem("razan-filtro") || "todos"; } catch (e) {}
