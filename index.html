@@ -180,7 +180,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: .00
 
 /* Vitrine */
 .vitrine { border-top: 1px solid var(--line); }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+#porNome{margin:14px 0 0;padding:11px 14px;width:min(100%,340px);font:inherit;font-size:16px;color:var(--ink);background:#171722;border:1px solid #686479;border-radius:4px} .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .chip { font: 600 .92rem var(--f-body); color: var(--silver); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 9px 16px; cursor: pointer; transition: color .15s ease-out, border-color .15s ease-out; }
 .chip:hover { color: var(--ink); border-color: #4a4760; }
 .chip[aria-pressed="true"] { color: var(--void); background: var(--gold-hi); border-color: var(--gold-hi); }
@@ -394,8 +394,8 @@ footer p { margin: 0; max-width: 72ch; }
       <div class="sec-head rv">
         <p class="rotulo">Vitrine</p>
         <h2 id="t-cat">Peças feitas camada por camada</h2>
-        <p class="lede">Criação própria da RAZAN, impressa em PLA. Gire o quadro, veja na parede e monte sua encomenda.</p>
-        <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div>
+        <p class="lede">Escolha um estilo e encontre sua arte pelo nome. Gire a peça e escolha a cor da moldura.</p>
+        <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
       </div>
       <div class="palco rv">
         <div class="cena painel" id="cena">
@@ -492,12 +492,12 @@ const CONFIG = {
 };
 
 const HQ = "hq", SV = "servicos", QD = "quadros", T = "terreiro", CG = "conga", TB = "tabacaria", BT = "baralho", AR = "articulados", EN = "encomenda", MN = "miniaturas", VS = "vasos", CS = "casa";
-const NL = {hq: "Quadros HQ Autorais", servicos: "Modelagem e arquivos 3D", quadros: "Quadros Terreiro e Axé", miniaturas: "Miniaturas", terreiro: "Terreiro e Axé", conga: "Congá Modular", baralho: "Baralho e Tarô", tabacaria: "Tabacaria e Atendimento", articulados: "Articulados", encomenda: "Sob medida", vasos: "Coleção Vasos — em breve", casa: "Casa e costura"};
+const NL = {acao:"HQ de ação",dark:"Fantasia sombria",musica:"Música",hq: "Quadros HQ Autorais", servicos: "Modelagem e arquivos 3D", quadros: "Quadros Terreiro e Axé", miniaturas: "Miniaturas", terreiro: "Terreiro e Axé", conga: "Congá Modular", baralho: "Baralho e Tarô", tabacaria: "Tabacaria e Atendimento", articulados: "Articulados", encomenda: "Sob medida", vasos: "Coleção Vasos — em breve", casa: "Casa e costura"};
 const P = (id, nome, linha, texto, specs, preco, status, ic, extra) => ({id, nome, linha, linhaNome: NL[linha], texto, specs, preco, status, ic, ...(extra || {})});
-const Q = (slug, id, nome, texto) => P(id, nome, QD, texto, ["173 × 173 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
+const Q = (slug, id, nome, texto) => P(id, nome, QD, texto, ["173,3 × 173,3 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
   {quadro: slug, fotos: {"Na parede (simulação)": `img/parede-${slug}.jpg`, "Prévia da peça": `img/peca-${slug}.jpg`}});
 // Quadros HQ autorais (personagens próprios): mesma placa 166 × 166 mm, sem foto de peça ainda.
-const QH = (slug, id, nome, texto) => P(id, nome, HQ, texto, ["173 × 173 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
+const QH = (slug, id, nome, texto) => P(id, nome, HQ, texto, ["173,3 × 173,3 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
   {quadro: slug, fotos: {"Na parede (simulação)": `img/parede-${slug}.jpg`}});
 const PRODUTOS = [
   // 08/12/2026: à venda = quadros Terreiro e Axé (aprovados pelo dono) + Sob medida. Tabacaria saiu até cada peça ser impressa e testada (ver EM_TESTE).
@@ -519,6 +519,214 @@ const PRODUTOS = [
   QH("hq-granito", "HQ-08", "Granito", "Gigante de pedra de coração paciente, que ergue abrigos quando o chão treme."),
   QH("hq-vespera", "HQ-09", "Véspera", "Bruxa do breu manso: atravessa lugares assombrados e desfaz encantamentos."),
   QH("hq-orbel", "HQ-10", "Orbel", "Mago das órbitas: um astrolábio que desenha constelações e abre passagens."),
+  ...[
+  [
+    41,
+    "O Alquimista das Sombras",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    42,
+    "Ruptura na Ponte",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    43,
+    "O Último Escudo",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    45,
+    "O Salto da Guardiã",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    46,
+    "Vigia dos Arcos",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    47,
+    "Rastro de Luz",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    48,
+    "Voo sobre a Torre",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    49,
+    "Lâminas da Noite",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    50,
+    "Capa ao Vento",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    51,
+    "Duelo na Ponte",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    52,
+    "Fúria de Pedra",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    53,
+    "Impacto no Espelho",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    54,
+    "Arena dos Titãs",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    55,
+    "Cidade em Queda",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    56,
+    "Cerco na Avenida",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    57,
+    "Tempestade na Metrópole",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    58,
+    "A Última Investida",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    59,
+    "Ponte em Chamas",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    60,
+    "O Resgate",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    61,
+    "Corrida contra o Tempo",
+    "acao",
+    "Linhas de movimento e contrastes em preto e branco dão ritmo à cena em relevo."
+  ],
+  [
+    63,
+    "Iemanjá sob a Lua Cheia",
+    "quadros",
+    "Iemanjá de braços abertos entre as ondas, sob a lua cheia."
+  ],
+  [
+    64,
+    "Rosa Negra",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    65,
+    "A Rainha dos Corvos",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    66,
+    "Dama da Lanterna",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    67,
+    "O Guardião do Bosque",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    68,
+    "A Chave do Jardim",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    69,
+    "O Oráculo da Noite",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    70,
+    "O Senhor das Raízes",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    71,
+    "O Mago dos Arcos",
+    "dark",
+    "Luz e sombra destacam os detalhes deste retrato em relevo."
+  ],
+  [
+    80,
+    "Elis Regina",
+    "musica",
+    "Elis Regina em alto contraste, com o microfone em primeiro plano."
+  ],
+  [
+    81,
+    "Tim Maia",
+    "musica",
+    "Tim Maia em alto contraste, com o microfone em primeiro plano."
+  ],
+  [
+    82,
+    "Raul Seixas",
+    "musica",
+    "Raul Seixas em cena com a guitarra, em preto e branco."
+  ],
+  [
+    83,
+    "Rita Lee",
+    "musica",
+    "Rita Lee em cena com a guitarra, em preto e branco."
+  ],
+  [
+    84,
+    "Amy Winehouse",
+    "musica",
+    "Amy Winehouse em alto contraste, com o microfone em primeiro plano."
+  ]
+].map(([id,nome,linha,texto])=>P("QD-"+id,nome,linha,texto,
+    ["173,3 × 173,3 mm com moldura","arte de 166 × 166 mm em relevo","PLA preto e branco"],"","Sob encomenda","figura",
+    {quadro:"q"+id,fotos:{"Arte frontal":"img/face-q"+id+".jpg"}})),
   P("SV-MOD", "Modelagem 3D sob encomenda", SV, "Você manda a ideia, foto ou desenho; a gente modela a peça do zero, pronta para imprimir.",
     ["a partir de ideia, foto ou medida", "prévia antes de aprovar"], "", "Orçamento", "medida"),
   P("SV-ARQ", "Arquivos STL e 3MF para impressora 3D", SV, "Só o arquivo, para você imprimir na sua impressora: STL ou 3MF já configurado, com orientação e cores.",
@@ -666,7 +874,7 @@ const EM_ESPERA = [
     ["até 175 mm por peça (maiores em partes)", "PLA em até 4 cores"], "", "Orçamento", "medida")
 ];
 
-const LINHAS = [["todos","Todas"],["quadros","Quadros Terreiro e Axé"],["hq","Quadros HQ Autorais"],["servicos","Modelagem e arquivos 3D"],["encomenda","Sob medida"]];
+const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["dark", "Fantasia sombria"], ["musica", "Música"], ["servicos", "Modelagem 3D"], ["encomenda", "Sob medida"]];
 
 /* ===== Modelos 3D reais das peças aprovadas (mesmos da vitrine imersiva aprovada em 08/12) ===== */
 const MODELOS = { "PEC-005": "img/PEC-005-3d.js", "PEC-006": "img/PEC-006-3d.js", "PEC-007": "img/PEC-007-3d.js", "PEC-008": "img/PEC-008-3d.js", "PEC-010": "img/PEC-010-3d.js" };
@@ -711,7 +919,7 @@ const OPCOES = {
   fixacao: ["Ímãs 10 × 2 mm no verso", "Fita dupla-face 3M", "Furo para prego", "Sem fixação"],
   cor: ["Preta", "Branca"],
 };
-const temOpcoes = p => p.linha === QD || p.linha === HQ;
+const temOpcoes = p => Boolean(p.quadro);
 function opcoesHTML(p) {
   if (!temOpcoes(p)) return "";
   const sel = (k, rotulo, lista) => `<label>${rotulo}<select data-op="${k}">${lista.map(o => `<option>${esc(o)}</option>`).join("")}</select></label>`;
@@ -1009,7 +1217,7 @@ function criarVisor(canvas, { auto = .32, zoom = .84, arrastar = true } = {}) {
 }
 
 /* ===== Vitrine: peça em cena, ficha e parede em perspectiva ===== */
-let filtro = "todos", lista = [], sel = 0, vista = "3D", trocaN = 0;
+let filtro = "quadros", lista = [], sel = 0, vista = "3D", trocaN = 0;
 const canvas3d = document.createElement("canvas");
 canvas3d.tabIndex = 0; canvas3d.setAttribute("role", "img");
 const visor = criarVisor(canvas3d, { auto: .32, zoom: .8 });
@@ -1030,8 +1238,12 @@ function cartaHTML(p, i) {
 
 function montarVitrine() {
   lista = PRODUTOS.filter(p => filtro === "todos" || p.linha === filtro);
-  $("#chips").innerHTML = LINHAS.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filtro}">${n}</button>`).join("");
+  $("#chips").innerHTML = LINHAS.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filtro}">${n} · ${PRODUTOS.filter(p=>p.linha===k).length}</button>`).join("");
   $("#pista").innerHTML = lista.map(cartaHTML).join("");
+  const nomes = $("#porNome");
+  nomes.hidden = lista.length < 2;
+  nomes.replaceChildren(...lista.map((p,i)=>new Option(p.nome,i)).sort((a,b)=>a.text.localeCompare(b.text,"pt-BR")));
+  nomes.onchange = () => mostrar(Number(nomes.value),1,false);
   sel = Math.max(0, lista.findIndex(p => p.destaque));
   mostrar(sel, 1, false);
 }
@@ -1062,7 +1274,7 @@ function novaCamada(pai, classe) {
 function mostrar(i, dir = 1, animar = true) {
   const n = lista.length; if (!n) return;
   const anterior = sel;
-  sel = ((i % n) + n) % n;
+  sel = ((i % n) + n) % n; $("#porNome").value = String(sel);
   const p = lista[sel], vs = vistasDe(p);
   if (!vs.includes(vista)) vista = vs[0] || "";
   const trocar = animar && podeAnimar() && (anterior !== sel || dir);
@@ -1350,7 +1562,7 @@ $("#copy").addEventListener("click", e => copiar(CONFIG.catalogo, e.currentTarge
     carregarModelo(p.id).then(partes => partes && mini.usar(prepararMalha(p.id, partes))).catch(() => {});
   }
   $("#dia").addEventListener("click", () => {
-    filtro = "todos"; montarVitrine();
+    filtro = p.linha; montarVitrine();
     const i = lista.findIndex(x => x.id === p.id); if (i >= 0) mostrar(i, 1, false);
   });
 })();
@@ -1436,8 +1648,8 @@ setTimeout(() => { if (!saltoFim) pularSalto(); revelarAbertura(); }, DUR_SALTO 
 setTimeout(revelarAbertura, 1200);
 if (!warp) revelarAbertura();
 
-try { filtro = localStorage.getItem("razan-filtro") || "todos"; } catch (e) {}
-if (!LINHAS.some(l => l[0] === filtro)) filtro = "todos";
+try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
+if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
 renderLinks(); montarVitrine(); renderQR(); coletar(); tracarConstelacao();
 laco = requestAnimationFrame(quadro);
 </script>
