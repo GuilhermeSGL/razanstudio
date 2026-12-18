@@ -10,6 +10,8 @@
 <meta property="og:title" content="RAZAN Studio — Arte em cada camada">
 <meta property="og:description" content="Quadros autorais em relevo, impressão 3D e peças sob medida em Brasília.">
 <meta property="og:type" content="website">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com">
 <meta property="og:url" content="https://guilhermesgl.github.io/razanstudio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1327,7 +1329,7 @@ const miniaturaDe = p => p.quadro ? `img/face-${p.quadro}.jpg` : (RENDERS[p.id] 
 
 function cartaHTML(p, i) {
   const img = miniaturaDe(p);
-  const fig = img ? `<img src="${img}" alt="" loading="lazy">` : `<div class="mini">${icone(p.ic)}</div>`;
+  const fig = img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : `<div class="mini">${icone(p.ic)}</div>`;
   return `<button class="carta painel" type="button" role="option" data-i="${i}" aria-selected="false" aria-label="${esc(p.nome)}, ${esc(precoTexto(p))}">${fig}<b>${esc(p.nome)}</b><span>${esc(precoTexto(p))}</span></button>`;
 }
 
