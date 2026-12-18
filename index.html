@@ -5,6 +5,8 @@
 <title>RAZAN Studio</title>
 <meta name="description" content="RAZAN Studio: impressão 3D autoral em Brasília. Quadros autorais em relevo, peças sob medida, modelagem e arquivos 3D, camada por camada.">
 <meta name="theme-color" content="#09090b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta property="og:title" content="RAZAN Studio — Arte em cada camada">
 <meta property="og:description" content="Quadros autorais em relevo, impressão 3D e peças sob medida em Brasília.">
 <meta property="og:type" content="website">
@@ -408,6 +410,9 @@ footer p { margin: 0; max-width: 72ch; }
 .editorial-grid[data-colecao="musica"]{--colecao-luz:#3d3225}
 .editorial-grid[data-colecao="servicos"],.editorial-grid[data-colecao="encomenda"]{--colecao-luz:#303638}
 .editorial-grid .obra-media{background:radial-gradient(ellipse at 50% 35%,var(--colecao-luz),#141313 75%)}
+/* Cinematic Motion V7 — restrained transitions */
+@media(prefers-reduced-motion:no-preference){.editorial-grid button .obra-media{transition:border-color .25s ease,box-shadow .25s ease}.editorial-grid button:hover .obra-media{box-shadow:0 10px 24px #0005}.hero .actions .btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.editorial-grid button,.editorial-grid img,.hero .actions .btn{transition:none!important;animation:none!important}}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -1786,5 +1791,6 @@ if (produtoDireto) {
   if (i >= 0) { mostrar(i, 1, false); pararAuto(); }
 }
 laco = requestAnimationFrame(quadro);
+if ("serviceWorker" in navigator && window.isSecureContext) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}),{once:true});
 </script>
 </html>
