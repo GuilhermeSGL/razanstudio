@@ -1283,7 +1283,7 @@ function mostrar(i, dir = 1, animar = true) {
   else { velhaP?.remove(); velhaT?.remove(); }
   posicionarCartas();
   const ct = novaCamada($("#ficha"), "camada-t");
-  ct.innerHTML = `${meta(p)}<h3>${esc(p.nome)}</h3><p class="desc">${esc(p.texto)}</p>${specs(p)}${compra(p)}<span class="cont">${String(sel + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`;
+  ct.innerHTML = `${meta(p)}<h3>${esc(p.nome)}</h3><p class="desc">${esc(p.texto)}</p>${specs(p)}${compra(p)}<button class="btn ghost small" type="button" data-share="${esc(p.id)}">Compartilhar peça</button><span class="cont">${String(sel + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`;
   $("#views").innerHTML = vs.length > 1 ? vs.map(v => `<button type="button" aria-pressed="${v === vista}" data-vista="${esc(v)}">${esc(v)}</button>`).join("") : "";
   $("#views").hidden = vs.length < 2;
   pintarMidia(p);
@@ -1527,7 +1527,20 @@ $("#encomenda").addEventListener("click", () => {
 });
 atualizarEncomenda(false);
 
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
+  const share = e.target.closest("[data-share]");
+  if (share) {
+    const p = PRODUTOS.find(x => x.id === share.dataset.share);
+    if (!p) return;
+    const url = new URL(CONFIG.catalogo);
+    url.searchParams.set("produto", p.id);
+    try {
+      if (navigator.share) { await navigator.share({title: p.nome + " | RAZAN Studio", url: url.href}); return; }
+    } catch (err) { if (err.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url.href); share.textContent = "Link copiado"; }
+    catch (_) { window.prompt("Copie o link da peça:", url.href); }
+    return;
+  }
   const chip = e.target.closest("[data-f]");
   if (chip) { filtro = chip.dataset.f; try { localStorage.setItem("razan-filtro", filtro); } catch (_) {} return montarVitrine(); }
   const carta = e.target.closest(".carta");
@@ -1650,6 +1663,12 @@ if (!warp) revelarAbertura();
 
 try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
 if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
+const produtoDireto = PRODUTOS.find(p => p.id === new URLSearchParams(location.search).get("produto"));
+if (produtoDireto) filtro = produtoDireto.linha;
 renderLinks(); montarVitrine(); renderQR(); coletar(); tracarConstelacao();
+if (produtoDireto) {
+  const i = lista.findIndex(p => p.id === produtoDireto.id);
+  if (i >= 0) { mostrar(i, 1, false); pararAuto(); }
+}
 laco = requestAnimationFrame(quadro);
 </script>
