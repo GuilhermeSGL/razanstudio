@@ -376,6 +376,16 @@ footer p { margin: 0; max-width: 72ch; }
 .editorial-grid button:focus-visible{outline-offset:5px}
 .editorial-grid .obra-media{background:radial-gradient(ellipse at 50% 35%,#383027,#171616 65%,#101010)}
 @media(max-width:560px){.q3d-cena{width:min(72%,320px)}.ficha [data-share]{width:100%}.cena .dica{bottom:70px}}
+/* Home Cinematic V4 */
+.hero .shell{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.hero-copy{gap:24px}
+.hero .selo{letter-spacing:.19em}
+.hero h1{max-width:11ch}
+.hero .sub{max-width:43ch}
+.hero-signature{display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--line);padding-top:18px;color:var(--silver);font-size:.8rem;letter-spacing:.06em}
+.hero-signature span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);margin-right:9px;vertical-align:middle}
+#catalogo{scroll-margin-top:90px}
+@media(max-width:860px){.hero .shell{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-copy{gap:20px}}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -405,16 +415,16 @@ footer p { margin: 0; max-width: 72ch; }
       <div class="hero-copy rv-hero">
         <p class="selo">IMPRESSÃO 3D AUTORAL · BRASÍLIA</p>
         <h1 id="t-hero">Entre a razão e o <em>extraordinário.</em></h1>
-        <p class="sub">Desenhamos, imprimimos e damos acabamento a cada peça aqui, camada por camada.</p>
+        <p class="sub">Quadros em relevo, esculturas e peças sob medida. Design autoral e impressão 3D, camada por camada.</p>
         <div class="actions">
-          <a class="btn" href="#chips">Entrar na vitrine</a>
+          <a class="btn" href="#catalogo">Explorar coleções <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" id="hero-wa" href="#contato" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
         <a class="dia painel" id="dia" href="#chips" hidden>
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note">Retirada em Brasília ou envio para todo o Brasil.</span>
+        <div class="hero-signature"><span>Design autoral</span><span>Produção sob medida</span></div><span class="note">Retirada em Brasília ou envio para todo o Brasil.</span>
       </div>
       <div class="emblem-wrap" data-par="-0.22">
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
