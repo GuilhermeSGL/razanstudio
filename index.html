@@ -320,6 +320,34 @@ footer p { margin: 0; max-width: 72ch; }
   .dia-q img { animation: none; }
   .top, .btn, .chip, .channels a { transition: none; }
 }
+
+/* RAZAN Visual Refinement Pro V1 — editorial gallery */
+:root{--void:#09090b;--void-2:#111113;--surface:#191819;--line:#38332e;--ink:#eee8dc;--silver:#c1b9ad;--dim:#a39b90;--gold:#b89a60;--gold-hi:#e0c38c;--max:1320px}
+.hero h1{font-size:clamp(2.8rem,6.6vw,6.2rem);letter-spacing:-.035em;line-height:1.02}
+.hero .sub{line-height:1.75}
+.hero .glow{background:radial-gradient(closest-side,#b89a6020,transparent 75%)}
+.top.solid{background:#09090bf5}
+.painel{background:linear-gradient(150deg,#1b1918,#111113);border-color:var(--line);border-radius:4px}
+.painel::after{opacity:.18}
+.painel::before{opacity:.45}
+.btn{min-height:44px;white-space:normal;letter-spacing:.015em;border-radius:4px}
+.btn.ghost{border-color:#b89a6070}
+.sec-head{gap:20px}
+.sec-head h2{letter-spacing:-.025em}
+.cena{background:radial-gradient(ellipse at 50% 42%,#3a3025 0%,#191719 48%,#09090b 85%)}
+.cena .halo{background:radial-gradient(closest-side,#e0c38c20,transparent 72%)}
+.cena .poeira{opacity:.22}
+.ficha{padding:clamp(24px,3.5vw,48px)}
+.ficha h3{font-size:clamp(2rem,3.7vw,3.2rem);letter-spacing:-.025em}
+.ficha .desc{line-height:1.75}
+.specs{gap:10px 18px}
+.chip{min-height:44px;border-radius:4px}
+.chip[aria-pressed="true"]{background:var(--gold-hi);border-color:var(--gold-hi)}
+.carta[aria-selected="true"]{box-shadow:0 0 0 1px #b89a6080,0 12px 28px #0007}
+.carta img{filter:drop-shadow(0 5px 8px #0005)}
+.opcoes select{min-height:44px;border-radius:4px}
+@media(max-width:560px){.hero h1{font-size:clamp(2.7rem,11vw,4rem)}.hero-copy{gap:20px}.hero .actions{width:100%}.hero .actions .btn{flex:1 1 100%}.sec{padding-block:72px}.ficha{padding:24px 18px}.buy-acoes{width:100%}.buy-acoes .btn{flex:1 1 100%}.seta{width:44px;height:44px}.views{max-width:calc(100% - 28px);flex-wrap:wrap}.views button{min-height:44px}}
+
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
