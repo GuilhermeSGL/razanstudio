@@ -560,7 +560,7 @@ footer p { margin: 0; max-width: 72ch; }
 </footer>
 <div class="sr-only" id="aviso" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* ===== Ajuste aqui: contatos da RAZAN (deixe "" o que ainda não existe) ===== */
 const CONFIG = {
@@ -1525,7 +1525,7 @@ visores.push({ passo: (t) => passoTroca(t) });
 
 /* Passagem automática a cada 4,5 s, só com a vitrine na tela e sem ninguém mexendo */
 let autoTimer = 0, vitrineNaTela = false, mexendo = false;
-function pararAuto() { clearTimeout(autoTimer); autoTimer = setTimeout(armarAuto, 9000); }
+function pararAuto() { escolhaManual = true; clearTimeout(autoTimer); }
 let escolhaManual = false;
 function armarAuto() {
   clearTimeout(autoTimer);
@@ -1638,7 +1638,7 @@ document.addEventListener("click", async e => {
     return;
   }
   const chip = e.target.closest("[data-f]");
-  if (chip) { filtro = chip.dataset.f; try { localStorage.setItem("razan-filtro", filtro); } catch (_) {} return montarVitrine(); }
+  if (chip) { pararAuto(); filtro = chip.dataset.f; try { localStorage.setItem("razan-filtro", filtro); } catch (_) {} return montarVitrine(); }
   const carta = e.target.closest(".carta");
   if (carta && !trilhoArrastou) { const i = +carta.dataset.i; if (i !== sel) { mostrar(i, i > sel ? 1 : -1); pararAuto(); } return; }
   const v = e.target.closest("[data-vista]");
