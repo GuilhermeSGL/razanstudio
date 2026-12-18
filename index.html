@@ -1,8 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAZAN Studio</title>
 <meta name="description" content="RAZAN Studio: impressão 3D autoral em Brasília. Quadros autorais em relevo, peças sob medida, modelagem e arquivos 3D, camada por camada.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="RAZAN Studio — Arte em cada camada">
+<meta property="og:description" content="Quadros autorais em relevo, impressão 3D e peças sob medida em Brasília.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guilhermesgl.github.io/razanstudio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -1486,8 +1492,10 @@ visores.push({ passo: (t) => passoTroca(t) });
 /* Passagem automática a cada 4,5 s, só com a vitrine na tela e sem ninguém mexendo */
 let autoTimer = 0, vitrineNaTela = false, mexendo = false;
 function pararAuto() { clearTimeout(autoTimer); autoTimer = setTimeout(armarAuto, 9000); }
+let escolhaManual = false;
 function armarAuto() {
   clearTimeout(autoTimer);
+  if (escolhaManual) return;
   if (reduzir.matches) return;
   autoTimer = setTimeout(() => {
     if (vitrineNaTela && !mexendo && !document.hidden && !$("#catalogo").contains(document.activeElement) && lista.length > 1) mostrar(sel + 1, 1);
@@ -1589,6 +1597,7 @@ document.addEventListener("click", async e => {
   }
   const obra = e.target.closest("[data-obra]");
   if (obra) {
+    escolhaManual = true;
     mostrar(Number(obra.dataset.obra), 1, false);
     pararAuto();
     $("#palco-midia").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
@@ -1720,8 +1729,10 @@ const produtoDireto = PRODUTOS.find(p => p.id === new URLSearchParams(location.s
 if (produtoDireto) filtro = produtoDireto.linha;
 renderLinks(); montarVitrine(); renderQR(); coletar(); tracarConstelacao();
 if (produtoDireto) {
+  escolhaManual = true;
   const i = lista.findIndex(p => p.id === produtoDireto.id);
   if (i >= 0) { mostrar(i, 1, false); pararAuto(); }
 }
 laco = requestAnimationFrame(quadro);
 </script>
+</html>
