@@ -348,6 +348,18 @@ footer p { margin: 0; max-width: 72ch; }
 .opcoes select{min-height:44px;border-radius:4px}
 @media(max-width:560px){.hero h1{font-size:clamp(2.7rem,11vw,4rem)}.hero-copy{gap:20px}.hero .actions{width:100%}.hero .actions .btn{flex:1 1 100%}.sec{padding-block:72px}.ficha{padding:24px 18px}.buy-acoes{width:100%}.buy-acoes .btn{flex:1 1 100%}.seta{width:44px;height:44px}.views{max-width:calc(100% - 28px);flex-wrap:wrap}.views button{min-height:44px}}
 
+/* Editorial Gallery V2 */
+.editorial-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:clamp(16px,2.5vw,32px);margin:32px 0 48px}
+.editorial-grid button{display:grid;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 16px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.editorial-grid .obra-media{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse,#302820,#141313 72%);overflow:hidden;border:1px solid var(--line)}
+.editorial-grid img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .35s ease}
+.editorial-grid button:hover img{transform:scale(1.045)}
+.editorial-grid button[aria-pressed="true"] .obra-media{border-color:var(--gold-hi)}
+.editorial-grid strong{font:400 1.25rem var(--f-display);line-height:1.2}
+.editorial-grid small{color:var(--silver)}
+.editorial-grid .obra-media svg{width:30%}
+@media(max-width:560px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.editorial-grid strong{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.editorial-grid img{transition:none}.editorial-grid button:hover img{transform:none}}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -423,7 +435,7 @@ footer p { margin: 0; max-width: 72ch; }
         <p class="rotulo">Vitrine</p>
         <h2 id="t-cat">Peças feitas camada por camada</h2>
         <p class="lede">Escolha um estilo e encontre sua arte pelo nome. Gire a peça e escolha a cor da moldura.</p>
-        <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
+        <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select><div id="editorial-grid" class="editorial-grid" role="group" aria-label="Galeria de obras"></div>
       </div>
       <div class="palco rv">
         <div class="cena painel" id="cena">
@@ -1269,6 +1281,10 @@ function montarVitrine() {
   lista = PRODUTOS.filter(p => filtro === "todos" || p.linha === filtro);
   $("#chips").innerHTML = LINHAS.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filtro}">${n} · ${PRODUTOS.filter(p=>p.linha===k).length}</button>`).join("");
   $("#pista").innerHTML = lista.map(cartaHTML).join("");
+  $("#editorial-grid").innerHTML = lista.map((p,i) => {
+    const img = miniaturaDe(p);
+    return `<button type="button" data-obra="${i}" aria-pressed="false"><span class="obra-media">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : icone(p.ic)}</span><strong>${esc(p.nome)}</strong><small>${esc(precoTexto(p))}</small></button>`;
+  }).join("");
   const nomes = $("#porNome");
   nomes.hidden = lista.length < 2;
   nomes.replaceChildren(...lista.map((p,i)=>new Option(p.nome,i)).sort((a,b)=>a.text.localeCompare(b.text,"pt-BR")));
@@ -1311,6 +1327,7 @@ function mostrar(i, dir = 1, animar = true) {
   if (trocar && velhaP && velhaT) prepararSaida(velhaP, velhaT);
   else { velhaP?.remove(); velhaT?.remove(); }
   posicionarCartas();
+  $("#editorial-grid").querySelectorAll("[data-obra]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.obra) === sel)));
   const ct = novaCamada($("#ficha"), "camada-t");
   ct.innerHTML = `${meta(p)}<h3>${esc(p.nome)}</h3><p class="desc">${esc(p.texto)}</p>${specs(p)}${compra(p)}<button class="btn ghost small" type="button" data-share="${esc(p.id)}">Compartilhar peça</button><span class="cont">${String(sel + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`;
   $("#views").innerHTML = vs.length > 1 ? vs.map(v => `<button type="button" aria-pressed="${v === vista}" data-vista="${esc(v)}">${esc(v)}</button>`).join("") : "";
@@ -1568,6 +1585,13 @@ document.addEventListener("click", async e => {
     } catch (err) { if (err.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(url.href); share.textContent = "Link copiado"; }
     catch (_) { window.prompt("Copie o link da peça:", url.href); }
+    return;
+  }
+  const obra = e.target.closest("[data-obra]");
+  if (obra) {
+    mostrar(Number(obra.dataset.obra), 1, false);
+    pararAuto();
+    $("#palco-midia").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
     return;
   }
   const chip = e.target.closest("[data-f]");
