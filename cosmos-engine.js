@@ -22,6 +22,15 @@
  col+=ring*fil*vec3(1.,.56,.19)*1.8;
  float halo=exp(-abs(r-.125)*90.);col+=halo*vec3(1.,.68,.32)*.8;
  col*=smoothstep(.105,.13,r);
+ // Living energy: luminous core and continuous orbital streams.
+ float pulse=.82+.18*sin(time*.9);
+ float core=exp(-r*r*180.)*pulse;
+ float plasma=fb(p*38.+vec2(time*.17,-time*.12));
+ col+=core*vec3(1.,.67,.22)*(.55+plasma*1.5);
+ float orbitRadius=.32+.075*sin(a*2.-time*.45);
+ float stream=exp(-abs(r-orbitRadius)*85.);
+ float current=pow(.5+.5*sin(a*7.-time*1.4+fb(p*12.)*3.),3.);
+ col+=stream*current*vec3(1.,.57,.18)*.85;
  float fade=1.-smoothstep(.34,.62,r);gl_FragColor=vec4(col,fade);}
  `;
  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
