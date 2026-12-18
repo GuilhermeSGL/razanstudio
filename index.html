@@ -450,6 +450,12 @@ footer p { margin: 0; max-width: 72ch; }
 .hero .emblem-wrap::after{content:"";position:absolute;inset:-14%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 27% 64%,#a16c3833,transparent 43%),radial-gradient(ellipse at 75% 26%,#d2a46a24,transparent 45%),radial-gradient(ellipse at 55% 54%,#5e382b38,transparent 66%);filter:blur(14px)}
 .hero .emblem-wrap{isolation:isolate}
 .cosmos-gpu{position:absolute;inset:-10%;width:120%;height:120%;pointer-events:none;z-index:-1}
+/* RAZAN Cosmos — shared cinematic section atmosphere */
+#catalogo,#oficina,#como,#contato{position:relative;isolation:isolate}
+#catalogo::before,#oficina::before,#como::before,#contato::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at var(--cosmic-x,80%) 12%,rgba(160,104,53,.10),transparent 56%),linear-gradient(180deg,transparent,rgba(26,19,13,.25),transparent)}
+#oficina{--cosmic-x:18%}#como{--cosmic-x:70%}#contato{--cosmic-x:50%}
+.cosmic-passage{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,219,143,.22),rgba(155,89,31,.08) 30%,transparent 65%);mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.cosmic-passage{display:none}}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -1852,4 +1858,9 @@ laco = requestAnimationFrame(quadro);
 if ("serviceWorker" in navigator && window.isSecureContext) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}),{once:true});
 </script>
 <script defer src="./cosmos-engine.js"></script>
+<script>
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');const layer=document.createElement('div');layer.className='cosmic-passage';layer.setAttribute('aria-hidden','true');document.body.append(layer);let effect;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||reduced.matches||!layer.animate||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(!['inicio','catalogo','oficina','como','contato'].includes(id))return;effect?.cancel();effect=layer.animate([{opacity:0,transform:'scale(.85)'},{opacity:.8,offset:.35},{opacity:0,transform:'scale(1.35)'}],{duration:850,easing:'ease-in-out'});});
+})();
+</script>
 </html>
