@@ -399,6 +399,15 @@ footer p { margin: 0; max-width: 72ch; }
 .top nav a:not(.btn){display:block;border-bottom:1px solid var(--line)}
 .top nav .btn,.top nav .cart{min-height:44px}
 }
+/* Collection Identity V6 */
+.editorial-grid{--colecao-luz:#383027}
+.editorial-grid[data-colecao="quadros"]{--colecao-luz:#40342a}
+.editorial-grid[data-colecao="hq"]{--colecao-luz:#36343e}
+.editorial-grid[data-colecao="acao"]{--colecao-luz:#3d2928}
+.editorial-grid[data-colecao="dark"]{--colecao-luz:#292735}
+.editorial-grid[data-colecao="musica"]{--colecao-luz:#3d3225}
+.editorial-grid[data-colecao="servicos"],.editorial-grid[data-colecao="encomenda"]{--colecao-luz:#303638}
+.editorial-grid .obra-media{background:radial-gradient(ellipse at 50% 35%,var(--colecao-luz),#141313 75%)}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -1321,6 +1330,7 @@ function montarVitrine() {
   lista = PRODUTOS.filter(p => filtro === "todos" || p.linha === filtro);
   $("#chips").innerHTML = LINHAS.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filtro}">${n} · ${PRODUTOS.filter(p=>p.linha===k).length}</button>`).join("");
   $("#pista").innerHTML = lista.map(cartaHTML).join("");
+  $("#editorial-grid").dataset.colecao = filtro;
   $("#editorial-grid").innerHTML = lista.map((p,i) => {
     const img = miniaturaDe(p);
     return `<button type="button" data-obra="${i}" aria-pressed="false"><span class="obra-media">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : icone(p.ic)}</span><strong>${esc(p.nome)}</strong><small>${esc(precoTexto(p))}</small></button>`;
