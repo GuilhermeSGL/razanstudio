@@ -445,7 +445,10 @@ footer p { margin: 0; max-width: 72ch; }
 /* Double luminous physical rim */
 .cosmos-rim{filter:drop-shadow(0 0 3px #ffb84e) drop-shadow(0 0 7px #b97a36)}
 .cosmos-flow{filter:drop-shadow(0 0 2px #f5b45c)}
-.hero .emblem-wrap::before{background:radial-gradient(ellipse at 50% 35%,#284b5928,transparent 65%);border-color:transparent}
+.hero .emblem-wrap::before{background:radial-gradient(ellipse at 50% 35%,#9c683b38,transparent 65%);border-color:transparent}
+/* Approved warm cosmic atmosphere — lightweight fallback */
+.hero .emblem-wrap::after{content:"";position:absolute;inset:-14%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 27% 64%,#a16c3833,transparent 43%),radial-gradient(ellipse at 75% 26%,#d2a46a24,transparent 45%),radial-gradient(ellipse at 55% 54%,#5e382b38,transparent 66%);filter:blur(14px)}
+.hero .emblem-wrap{isolation:isolate}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
