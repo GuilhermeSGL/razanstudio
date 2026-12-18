@@ -10,10 +10,15 @@
  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
  void main(){vec2 p=(gl_FragCoord.xy-.5*res)/res.y;float r=length(p),a=atan(p.y,p.x);float t=time*.08;
- vec2 q=p*5.+vec2(fb(p*4.+t),fb(p*4.-t));float cloud=pow(fb(q*2.),3.);
- vec3 col=vec3(.75,.43,.18)*cloud*.65;
+ vec2 warped=p+vec2(-p.y,p.x)*(.035/(r*r+.045));
+ vec2 q=warped*5.+vec2(fb(warped*4.+t),fb(warped*4.-t));
+ float cloud=pow(fb(q*2.),2.6);
+ float dust=fb(q*3.4+vec2(t*.3,-t*.2));
+ float strands=pow(max(0.,1.-abs(sin(a*3.+r*24.+fb(q)*5.))),9.)*exp(-r*4.);
+ vec3 col=vec3(.52,.27,.11)*cloud+vec3(.91,.61,.31)*cloud*dust*.65;
+ col+=strands*vec3(.8,.42,.15)*.22;
  float stars=step(.997,hash(floor(p*240.)));col+=stars*vec3(.9,.76,.5)*.6;
- vec2 d=vec2(p.x+.35*p.y,p.y*2.6);float dr=length(d);float ring=exp(-pow((dr-.23)*22.,2.));float fil=.35+.65*fb(vec2(atan(d.y,d.x)*5.-time*.5,dr*90.));
+ vec2 d=vec2(p.x+.35*p.y,p.y*2.6);float dr=length(d);float ring=exp(-pow(abs(dr-.23)*22.,2.));float fil=.35+.65*fb(vec2(atan(d.y,d.x)*5.-time*.5,dr*90.));
  col+=ring*fil*vec3(1.,.56,.19)*1.8;
  float halo=exp(-abs(r-.125)*90.);col+=halo*vec3(1.,.68,.32)*.8;
  col*=smoothstep(.105,.13,r);
