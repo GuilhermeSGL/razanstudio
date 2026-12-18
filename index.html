@@ -386,6 +386,19 @@ footer p { margin: 0; max-width: 72ch; }
 .hero-signature span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);margin-right:9px;vertical-align:middle}
 #catalogo{scroll-margin-top:90px}
 @media(max-width:860px){.hero .shell{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-copy{gap:20px}}
+/* Navigation Premium V5 */
+#menu-mobile{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;padding:10px 16px;min-height:44px;cursor:pointer}
+.top nav a:not(.btn){padding-block:12px}
+.top nav a:focus-visible,#menu-mobile:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.filters{gap:10px}
+.chip{padding-inline:18px}
+@media(max-width:760px){
+#menu-mobile{display:block}
+.top nav{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px 24px;background:var(--void);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px;max-height:calc(100dvh - 68px);overflow:auto}
+.top nav.menu-aberto{display:flex}
+.top nav a:not(.btn){display:block;border-bottom:1px solid var(--line)}
+.top nav .btn,.top nav .cart{min-height:44px}
+}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -397,8 +410,9 @@ footer p { margin: 0; max-width: 72ch; }
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L24 22 L2 22 Z" fill="none" stroke="#c9a227" stroke-width="1.6"/><circle cx="13" cy="16" r="2.2" fill="#e4c766"/></svg>
       RAZAN <span>Studio</span>
     </a>
-    <nav aria-label="Seções">
-      <a href="#chips">Vitrine</a>
+    <button id="menu-mobile" type="button" aria-controls="nav-secoes" aria-expanded="false">Menu</button>
+    <nav id="nav-secoes" aria-label="Seções">
+      <a href="#catalogo">Coleções</a>
       <a href="#oficina">Oficina</a>
       <a href="#como">Como encomendar</a>
       <a href="#contato">Contato</a>
@@ -1314,7 +1328,7 @@ function montarVitrine() {
   const nomes = $("#porNome");
   nomes.hidden = lista.length < 2;
   nomes.replaceChildren(...lista.map((p,i)=>new Option(p.nome,i)).sort((a,b)=>a.text.localeCompare(b.text,"pt-BR")));
-  nomes.onchange = () => mostrar(Number(nomes.value),1,false);
+  nomes.onchange = () => { escolhaManual = true; mostrar(Number(nomes.value),1,false); pararAuto(); };
   sel = Math.max(0, lista.findIndex(p => p.destaque));
   mostrar(sel, 1, false);
 }
@@ -1747,6 +1761,14 @@ try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
 if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
 const produtoDireto = PRODUTOS.find(p => p.id === new URLSearchParams(location.search).get("produto"));
 if (produtoDireto) filtro = produtoDireto.linha;
+const menuMobile = $("#menu-mobile"), navSecoes = $("#nav-secoes");
+function menuEstado(aberto) {
+  menuMobile.setAttribute("aria-expanded",String(aberto));
+  navSecoes.classList.toggle("menu-aberto",aberto);
+}
+menuMobile.addEventListener("click",()=>menuEstado(menuMobile.getAttribute("aria-expanded") !== "true"));
+navSecoes.addEventListener("click",e=>{if(e.target.closest("a,button"))menuEstado(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape" && menuMobile.getAttribute("aria-expanded")==="true"){menuEstado(false);menuMobile.focus()}});
 renderLinks(); montarVitrine(); renderQR(); coletar(); tracarConstelacao();
 if (produtoDireto) {
   escolhaManual = true;
