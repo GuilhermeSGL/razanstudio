@@ -479,7 +479,7 @@ button, a, select { min-height:44px; min-width:44px }
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · a partir de R$ 30,00 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.</span>
+        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · a partir de R$ 30,00 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a id="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600">Chamar no WhatsApp · (61) 99860-8284 ↗</a></span>
       </div>
       <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -578,7 +578,7 @@ button, a, select { min-height:44px; min-width:44px }
         <li class="painel rv"><span class="no"></span><strong>Conversa</strong><span>Você escolhe a peça, o tamanho e as cores pelo WhatsApp.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Prévia</strong><span>Peças personalizadas recebem uma imagem para aprovação antes de imprimir.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Sinal de 50%</strong><span>Via Pix. O restante na entrega ou no envio.</span></li>
-        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.</span></li>
+        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.<br><a id="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600">Chamar no WhatsApp · (61) 99860-8284 ↗</a></span></li>
       </ol>
     </div>
   </section>
@@ -619,7 +619,7 @@ button, a, select { min-height:44px; min-width:44px }
 /* ===== Ajuste aqui: contatos da RAZAN (deixe "" o que ainda não existe) ===== */
 const CONFIG = {
   catalogo: "https://guilhermesgl.github.io/razanstudio/",
-  whatsapp: "5561981484357",      // só números com DDI e DDD
+  whatsapp: "5561998608284",      // só números com DDI e DDD
   instagram: "hazan_studio",     // usuário sem @
   tiktok: "",
   shopee: "",        // link completo da loja
@@ -1034,7 +1034,7 @@ function waLink(msg) { return CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsa
 
 function renderLinks() {
   const items = [
-    ["WhatsApp", waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda."), "encomendas", true],
+    ["WhatsApp", waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda."), "(61) 99860-8284", true],
     ["Instagram", CONFIG.instagram ? "https://instagram.com/" + CONFIG.instagram : "", CONFIG.instagram ? "@" + CONFIG.instagram : ""],
     ["TikTok", CONFIG.tiktok ? "https://www.tiktok.com/@" + CONFIG.tiktok : "", CONFIG.tiktok ? "@" + CONFIG.tiktok : ""],
     ["Loja na Shopee", CONFIG.shopee, "abrir"],
@@ -1046,7 +1046,7 @@ function renderLinks() {
       : `<li><span class="off" aria-disabled="true">${nome}<span class="tag">em breve</span></span></li>`
   ).join("");
   const wa = waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.");
-  ["#nav-wa"].forEach(s => { if (wa) $(s).href = wa; else { $(s).removeAttribute("href"); $(s).setAttribute("aria-disabled", "true"); } });
+  ["#nav-wa","#falar-agora"].forEach(s => { if (wa) $(s).href = wa; else { $(s).removeAttribute("href"); $(s).setAttribute("aria-disabled", "true"); } });
 }
 
 const precoTexto = p => p.preco ? `${p.aPartir ? "a partir de " : ""}R$ ${p.preco}` : (p.status === "Em breve" ? "em breve" : "sob consulta");
