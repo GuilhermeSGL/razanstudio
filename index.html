@@ -1,11 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RAZAN Studio</title>
-<meta name="description" content="RAZAN Studio: impressão 3D autoral em Brasília. Quadros autorais em relevo, peças sob medida, modelagem e arquivos 3D, camada por camada.">
+<link rel="canonical" href="https://guilhermesgl.github.io/razanstudio/">
+<title>RAZAN Studio · Projetos e impressão 3D em Brasília</title>
+<meta name="description" content="Impressão 3D personalizada em Brasília. Traga uma ideia, foto ou desenho para criar presentes, imagens religiosas, quadros em relevo e peças funcionais.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
+<meta property="og:description" content="Impressão 3D personalizada em Brasília. Traga uma ideia, foto ou desenho para criar presentes, imagens religiosas, quadros em relevo e peças funcionais.">
+<meta property="og:image" content="https://guilhermesgl.github.io/razanstudio/img/parede-seu-ze-pilintra.jpg">
+<meta property="og:image:alt" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
+<meta property="og:url" content="https://guilhermesgl.github.io/razanstudio/">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b12"><link rel="apple-touch-icon" href="icone-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 /* RAZAN Studio, site oficial, versão cosmos (08/12/2026).
    Ideia central: quem chega entra no espaço da RAZAN. Um salto curto pelas estrelas, o emblema impresso
@@ -216,10 +227,12 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: .00
 .q3d-cena:active { cursor: grabbing; }
 .q3d { position: absolute; inset: 0; transform-style: preserve-3d; --e: 22px; --m: 200px; --sombra: .1; }
 .q3d .f { position: absolute; backface-visibility: hidden; }
-.q3d .frente { inset: 0; background: var(--face) center / cover; transform: translateZ(calc(var(--e) / 2)); box-shadow: 0 0 0 1px #000; }
+.q3d .frente { inset: 0; background:var(--mini) center / cover; transform: translateZ(calc(var(--e) / 2)); box-shadow: 0 0 0 1px #000; }
 .q3d .frente::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--sombra); }
 .q3d .brilho { position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, #fff6 48%, transparent 62%); mix-blend-mode: soft-light; pointer-events: none; }
-.q3d .verso { inset: 0; background: url("img/verso.jpg") center / cover; transform: rotateY(180deg) translateZ(calc(var(--e) / 2)); }
+.detalhada .q3d .frente { background:var(--face) center / cover, var(--mini) center / cover }
+.detalhada .q3d .verso { background:url("img/verso.jpg") center / cover }
+.q3d .verso { inset:0; transform: rotateY(180deg) translateZ(calc(var(--e) / 2)); }
 .q3d .lado { background: linear-gradient(90deg, #0c0c0f, #26262c 50%, #0c0c0f); }
 .q3d .esq, .q3d .dir { top: 0; height: 100%; width: var(--e); left: 50%; margin-left: calc(var(--e) / -2); }
 .q3d .esq { transform: rotateY(-90deg) translateZ(var(--m)); }
@@ -320,39 +333,141 @@ footer p { margin: 0; max-width: 72ch; }
   .dia-q img { animation: none; }
   .top, .btn, .chip, .channels a { transition: none; }
 }
-</style>
+#menu, [hidden] { display:none !important }
+#secoes { display:flex; align-items:center; gap:24px }
+button, a, select { min-height:44px; min-width:44px }
+#secoes a { display:flex; align-items:center }
+.btn { white-space:normal; text-align:center }
+#instalar { margin-top:12px }
+@media(max-width:1000px) {
+  #menu { display:inline-flex !important }
+  #secoes { display:none; position:absolute; top:64px; right:var(--gutter); padding:10px 20px; background:#171722; border:1px solid var(--line); border-radius:10px; max-height:75svh; overflow:auto }
+  #menu[aria-expanded=true] + #secoes { display:block }
+  .top nav #secoes a { display:flex }
+}
+@media(max-width:760px) {
+  .top .shell,.top nav { gap:6px }
+  .top .shell { padding-inline:12px }
+  .top .btn,.cart { padding:8px 10px }
+  .mark { gap:4px; font-size:1rem }
+  .hero .shell,.contact .shell,.atelier .shell,.palco,.sec-head { grid-template-columns:minmax(0,1fr) }
+  .hero h1 { font-size:clamp(2rem,9.5vw,3rem) }
+  .hero .selo { letter-spacing:.14em }
+  .hero .actions .btn,.buy-acoes,.buy-acoes .btn { width:100% }
+  .dia { grid-template-columns:84px minmax(0,1fr); gap:10px; padding:12px; overflow-wrap:anywhere }
+  .dia-q { width:84px; height:84px }
+  .chip { padding:8px 10px }
+  .views { left:6px; right:6px; bottom:6px; justify-content:center }
+  .views button { padding:4px 6px; flex:1; line-height:1.2 }
+  .dica { bottom:66px; left:0; right:0; text-align:center }
+  #palco-midia { bottom:86px !important }
+  .q3d-cena { width:min(70%,209px) }
+  .ficha { padding:18px }
+  .opcoes { grid-template-columns:minmax(0,1fr) }
+  .opcoes select { font-size:16px; width:100%; padding-inline:5px }
+  .parede { gap:6px }
+  .trilho { height:235px }
+  .carta { height:210px }
+  .carta b { white-space:normal; overflow-wrap:anywhere; font-size:.94rem }
+  #trilho,#ficha { touch-action:pan-y }
+  h2,.links,.shell { overflow-wrap:anywhere }
+}
+@media(max-width:400px) {
+  #nav-wa { display:none }
+}
+.top.solid { background:#07070d }
+@media(max-width:760px) {
+ .carta:not([aria-selected=true]) { visibility:hidden }
+ .carta { width:min(100%,190px); margin-left:0; left:50%; translate:-50% 0; height:206px }
+ .carta b { text-align:center }
+ .carta span { text-align:center }
+ .top .shell { background:#07070d }
+ .opcoes select { padding-inline:3px }
+}
+
+#revisao{margin:auto;width:min(92vw,460px);max-height:85dvh;padding:20px;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:18px;overscroll-behavior:contain}
+#revisao::backdrop{background:#07070dd9}
+#revisao h2{font-size:1.45rem;margin:0 0 6px}#resumo{color:var(--silver);font-size:.92rem;margin:0}
+#itens{padding:0;margin:0}#itens li{display:grid;gap:4px;border-bottom:1px solid #ffffff30;padding:12px 0;line-height:1.45;overflow-wrap:anywhere}
+#itens button{justify-self:end}#revisao button{background:transparent;border:1px solid #e4c76670;border-radius:22px;min-height:44px;padding:8px 14px;color:#f3d583;font:inherit;cursor:pointer}
+#revisao footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0 0}
+#revisao #enviar{background:#e4c766;color:var(--void);border-radius:24px;padding:10px 16px;font-weight:700}
+#revisao :focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-width:761px){.carta b{white-space:normal;overflow-wrap:anywhere;font-size:.94rem}.carta img,.carta .mini{height:94px}}</style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
 <button class="pular" id="pular" type="button" hidden>Pular entrada</button>
 
-<header class="top" id="top">
+<style>
+.hero .emblem-wrap{width:100%;order:0;transform:none!important}
+.emblem-wrap svg,.emblem-wrap .orbitas,#dia{display:none!important}
+.cover,.case{display:block;color:inherit;text-decoration:none}
+.cover img,.case img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:14px}
+.cover span{position:absolute;inset:auto 0 0;padding:50px 6% 5%;background:linear-gradient(transparent,#080813ed);border-radius:14px;color:white}
+.cover b{float:right;color:var(--gold-hi)}
+.hero h1{font-size:clamp(2.45rem,5vw,4.35rem)}
+.hero p.sub{max-width:44ch}
+#projetos,#orcamento{background:#11111bcc;border-block:1px solid var(--line)}
+#projetos h2,#orcamento h2{margin:16px 0}
+.cases,.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-block:36px}
+.brief{grid-template-columns:1fr 1fr;align-items:center;margin-block:0}
+.case{display:flex;flex-direction:column;gap:12px}
+.case img{margin-bottom:10px;transition:filter .3s}
+.case:hover img,.cover:hover img{filter:brightness(1.14)}
+.case small,.case strong{color:var(--gold-hi)}
+.case small{text-transform:uppercase;letter-spacing:.16em}
+.case h3{font-size:2rem;margin:0}
+.case p{color:var(--silver);margin:0 0 auto}
+#pedidoCustom{display:grid;gap:18px;padding:clamp(16px,3vw,36px);min-width:0}
+#pedidoCustom :is(input,textarea){display:block;width:100%;font:inherit;color:white;background:#090911;border:1px solid #626276;border-radius:8px;padding:12px;margin-top:8px;resize:vertical}
+#pedidoCustom small{color:var(--silver)}
+#pedidoCustom .btn{white-space:normal;height:auto}
+#secoes{gap:16px}
+@media(max-width:860px){.cases,.brief,.hero .shell{grid-template-columns:minmax(0,1fr);gap:32px}.hero .emblem-wrap{max-width:480px}.hero{min-height:auto;padding-bottom:72px}.hero h1{font-size:clamp(2.15rem,9.3vw,4rem)}.case h3{font-size:1.65rem}#pedidoCustom .btn{font-size:.9rem;padding:14px 8px}}
+ .sacra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin:36px 0 72px}.sacra img{aspect-ratio:4/3;background:radial-gradient(#343343,#151520);object-fit:contain}.quadros{font-size:2rem;margin:0 0 12px}#orcamento{scroll-margin-top:60px}@media(max-width:700px){.sacra{grid-template-columns:minmax(0,1fr);gap:40px}}
+#grade section{scroll-margin-top:90px;margin:40px 0}#grade h3{font-size:1.5rem;margin:0 0 18px}#grade section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,45%),1fr));gap:24px 14px}
+#grade a{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;font-size:1rem;line-height:1.3}
+#grade img{width:100%;aspect-ratio:1;object-fit:contain;background:#101018;border:6px solid #272735;border-radius:4px}
+#grade a:hover img,#grade a:focus img{border-color:var(--gold)}
+#grade small{margin-top:auto;color:var(--gold-hi)}
+#atalhos{display:flex;flex-wrap:wrap;gap:10px}#atalhos a{border:1px solid #766531;padding:10px 14px;border-radius:24px;text-decoration:none;color:var(--gold-hi)}
+#grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
+</style><header class="top" id="top">
   <div class="shell">
     <a class="mark" href="#inicio" aria-label="RAZAN Studio, início">
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L24 22 L2 22 Z" fill="none" stroke="#c9a227" stroke-width="1.6"/><circle cx="13" cy="16" r="2.2" fill="#e4c766"/></svg>
       RAZAN <span>Studio</span>
     </a>
     <nav aria-label="Seções">
-      <a href="#chips">Vitrine</a>
+      <button type="button" id="menu" class="btn small ghost" aria-expanded="false">Menu</button><div id="secoes">
+      <a href="#projetos">Projetos</a><a href="#catalogo">Catálogo</a>
       <a href="#oficina">Oficina</a>
-      <a href="#como">Como encomendar</a>
-      <a href="#contato">Contato</a>
-      <button class="cart" id="encomenda" type="button" aria-label="Encomenda vazia">Encomenda</button>
+      <a href="#orcamento">Sob medida</a>
+      <a href="#contato">Contato</a></div>
+      <button class="cart" id="encomenda" aria-haspopup="dialog" type="button" aria-label="Encomenda vazia">Encomenda</button>
       <a class="btn small ghost" id="nav-wa" href="#contato" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
 </header>
+<dialog id="revisao" aria-labelledby="tituloPedido">
+<h2 id="tituloPedido">Sua encomenda</h2>
+<p id="resumo" role="status"></p>
+<ol id="itens"></ol>
+<footer><button id="voltar" autofocus>Voltar à vitrine</button><button id="enviar">Abrir WhatsApp</button></footer>
+</dialog>
 
 <main>
+
   <section class="hero" id="inicio" aria-labelledby="t-hero">
     <div class="glow"></div>
     <div class="shell">
       <div class="hero-copy rv-hero">
         <p class="selo">IMPRESSÃO 3D AUTORAL · BRASÍLIA</p>
-        <h1 id="t-hero">Entre a razão e o <em>extraordinário.</em></h1>
-        <p class="sub">Desenhamos, imprimimos e damos acabamento a cada peça aqui, camada por camada.</p>
+        <h1 id="t-hero">Sua ideia em 3D,<br><em>sob medida.</em></h1>
+        <p class="sub">De um presente com nome a uma peça que precisa encaixar no lugar certo. Criamos, modelamos e imprimimos em 3D a partir da sua ideia, foto ou desenho.</p>
         <div class="actions">
-          <a class="btn" href="#chips">Entrar na vitrine</a>
-          <a class="btn ghost" id="hero-wa" href="#contato" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+          <a class="btn" href="#orcamento">Personalizar minha peça</a>
+          <a class="btn ghost" id="hero-wa" href="#projetos">Ver projetos</a>
         </div>
         <a class="dia painel" id="dia" href="#chips" hidden>
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
@@ -360,7 +475,7 @@ footer p { margin: 0; max-width: 72ch; }
         </a>
         <span class="note">Retirada em Brasília ou envio para todo o Brasil.</span>
       </div>
-      <div class="emblem-wrap" data-par="-0.22">
+      <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
         <svg class="emblem" id="emblem" viewBox="0 0 240 240" role="img" aria-label="Emblema da RAZAN: triângulo dourado com espiral, montado em camadas">
           <defs>
@@ -386,16 +501,24 @@ footer p { margin: 0; max-width: 72ch; }
         </svg>
       </div>
     </div>
-    <a class="scroll-hint" href="#chips">Role para entrar na vitrine</a>
+    <a class="scroll-hint" href="#catalogo">Explorar os 52 quadros</a>
   </section>
 
+  <section class="sec" id="projetos"><div class="shell"><p class="rotulo">Portfólio · RAZAN Studio</p><h2>Projetos em destaque</h2><p class="lede">Conheça alguns trabalhos do estúdio. Você pode pedir uma adaptação ou propor um projeto completamente diferente.</p><div class="sacra">
+<a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo.png" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>Orçar um relevo personalizado ↗</strong></a>
+<a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>Orçar uma imagem personalizada ↗</strong></a></div>
+<h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Escolha um quadro para girar a peça e testar cores de moldura.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>Ver peça em 3D ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>Ver peça em 3D ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>Ver peça em 3D ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
   <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
     <div class="shell">
       <div class="sec-head rv">
         <p class="rotulo">Vitrine</p>
-        <h2 id="t-cat">Peças feitas camada por camada</h2>
-        <p class="lede">Escolha um estilo e encontre sua arte pelo nome. Gire a peça e escolha a cor da moldura.</p>
-        <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
+        <h2 id="t-cat">Quadros em relevo</h2>
+        <p class="lede">Explore as 52 artes. Toque em uma imagem para girar a peça, escolher a moldura e montar sua encomenda.</p>
+        </div>
+<nav id="atalhos" aria-label="Coleções"></nav>
+<div id="grade"></div>
+<div class="sec-head"><a class="rotulo" href="#catalogo">↑ Todas as coleções</a><h3>Veja a peça em 3D</h3>
+<div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
       </div>
       <div class="palco rv">
         <div class="cena painel" id="cena">
@@ -418,8 +541,8 @@ footer p { margin: 0; max-width: 72ch; }
     <div class="shell">
       <div class="copy rv">
         <p class="rotulo">Oficina</p>
-        <h2 id="t-of">Da prévia ao quadro em relevo.</h2>
-        <p class="lede">A vitrine reúne prévias digitais e fotos de peças. Produzimos sob encomenda e conferimos o encaixe da moldura e o acabamento antes da entrega.</p>
+        <h2 id="t-of">Como produzimos cada peça</h2>
+        <p class="lede">As imagens mostram prévias digitais das peças. Produzimos sob encomenda e conferimos o encaixe da moldura e o acabamento antes da entrega.</p>
         <dl class="facts" id="facts">
           <svg class="constelacao" id="const-facts" aria-hidden="true"><path d=""/></svg>
           <div class="painel"><span class="no"></span><dt>Projeto próprio</dt><dd>Modelos criados aqui. Nada copiado de marcas ou franquias.</dd></div>
@@ -446,12 +569,14 @@ footer p { margin: 0; max-width: 72ch; }
         <li class="painel rv"><span class="no"></span><strong>Conversa</strong><span>Você escolhe a peça, o tamanho e as cores pelo WhatsApp.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Prévia</strong><span>Peças personalizadas recebem uma imagem para aprovação antes de imprimir.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Sinal de 50%</strong><span>Via Pix. O restante na entrega ou no envio.</span></li>
-        <li class="painel rv"><span class="no"></span><strong>Forja e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.</span></li>
+        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="sec contact" id="contato" aria-labelledby="t-ct">
+  <section id="orcamento" class="sec"><div class="shell brief"><div><p class="rotulo">Sob medida</p><h2>O que você quer imprimir?</h2><p class="lede">Não precisa ter um arquivo 3D. Conte o que imaginou, para que serve e onde vai usar. Avaliamos a viabilidade e combinamos medidas, cores, prazo e valor antes de imprimir.</p></div>
+<form id="pedidoCustom" class="painel"><label>Seu projeto<textarea required maxlength="600" rows="3" placeholder="Ex. Quero transformar uma ilustração em um quadro." name="ideia"></textarea></label><label>Medidas e quantidade (opcional)<input maxlength="100" name="medidas" placeholder="Ex. 15 × 15 cm, 2 unidades"></label><button class="btn">Pedir orçamento pelo WhatsApp ↗</button><small>Revise a mensagem e anexe referências no WhatsApp antes de enviar.</small></form></div></section>
+<section class="sec contact" id="contato" aria-labelledby="t-ct">
     <div class="shell">
       <div class="rv">
         <p class="rotulo">Contato</p>
@@ -460,11 +585,12 @@ footer p { margin: 0; max-width: 72ch; }
         <ul class="channels" id="links" aria-label="Canais da RAZAN"></ul>
       </div>
       <aside class="share painel rv" aria-labelledby="t-share">
-        <div class="qr" id="qr" aria-label="QR Code deste site"></div>
+        <div class="qr" id="qr" ><img loading="lazy" src="qr.svg" alt="QR Code deste site"></div>
         <h3 id="t-share">Leve o site com você</h3>
         <p>Aponte a câmera para o código ou copie o link para mandar a alguém.</p>
         <p class="url" id="url"></p>
         <button class="btn ghost small" id="copy" type="button">Copiar link</button>
+        <button type="button" hidden class="btn" id="instalar">Adicionar à tela inicial</button>
       </aside>
     </div>
   </section>
@@ -479,7 +605,7 @@ footer p { margin: 0; max-width: 72ch; }
 </footer>
 <div class="sr-only" id="aviso" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
 <script>
 /* ===== Ajuste aqui: contatos da RAZAN (deixe "" o que ainda não existe) ===== */
 const CONFIG = {
@@ -727,15 +853,7 @@ const PRODUTOS = [
 ].map(([id,nome,linha,texto])=>P("QD-"+id,nome,linha,texto,
     ["173,3 × 173,3 mm com moldura","arte de 166 × 166 mm em relevo","PLA preto e branco"],"","Sob encomenda","figura",
     {quadro:"q"+id,fotos:{"Arte frontal":"img/face-q"+id+".jpg"}})),
-  P("SV-MOD", "Modelagem 3D sob encomenda", SV, "Você manda a ideia, foto ou desenho; a gente modela a peça do zero, pronta para imprimir.",
-    ["a partir de ideia, foto ou medida", "prévia antes de aprovar"], "", "Orçamento", "medida"),
-  P("SV-ARQ", "Arquivos STL e 3MF para impressora 3D", SV, "Só o arquivo, para você imprimir na sua impressora: STL ou 3MF já configurado, com orientação e cores.",
-    ["STL ou 3MF", "Bambu, Orca e outros fatiadores"], "", "Orçamento", "medida"),
-  P("SV-PROJ", "Projetos e peças funcionais", SV, "Suportes, encaixes, caixas, peças de reposição e projetos completos, testados na mão antes da entrega.",
-    ["até 175 mm por peça (mesa da A1 mini)", "maiores em partes que se encaixam"], "", "Orçamento", "medida"),
-  P("SOB", "Sob medida", EN, "Tem uma ideia, uma imagem ou um arquivo 3D? A gente avalia, modela e imprime com você.",
-    ["até 175 mm por peça (maiores em partes)", "PLA em até 4 cores"], "", "Orçamento", "medida")
-];
+ ];
 
 // Em teste de impressão (08/12/2026): voltam para a vitrine quando cada peça for impressa e aprovada pelo dono.
 const EM_TESTE = [
@@ -874,7 +992,7 @@ const EM_ESPERA = [
     ["até 175 mm por peça (maiores em partes)", "PLA em até 4 cores"], "", "Orçamento", "medida")
 ];
 
-const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["dark", "Fantasia sombria"], ["musica", "Música"], ["servicos", "Modelagem 3D"], ["encomenda", "Sob medida"]];
+const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["dark", "Fantasia sombria"], ["musica", "Música"]];
 
 /* ===== Modelos 3D reais das peças aprovadas (mesmos da vitrine imersiva aprovada em 08/12) ===== */
 const MODELOS = { "PEC-005": "img/PEC-005-3d.js", "PEC-006": "img/PEC-006-3d.js", "PEC-007": "img/PEC-007-3d.js", "PEC-008": "img/PEC-008-3d.js", "PEC-010": "img/PEC-010-3d.js" };
@@ -911,7 +1029,7 @@ function renderLinks() {
       : `<li><span class="off" aria-disabled="true">${nome}<span class="tag">em breve</span></span></li>`
   ).join("");
   const wa = waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.");
-  ["#nav-wa", "#hero-wa"].forEach(s => { if (wa) $(s).href = wa; else { $(s).removeAttribute("href"); $(s).setAttribute("aria-disabled", "true"); } });
+  ["#nav-wa"].forEach(s => { if (wa) $(s).href = wa; else { $(s).removeAttribute("href"); $(s).setAttribute("aria-disabled", "true"); } });
 }
 
 const precoTexto = p => p.preco ? `${p.aPartir ? "a partir de " : ""}R$ ${p.preco}` : (p.status === "Em breve" ? "em breve" : "sob consulta");
@@ -951,22 +1069,53 @@ const specs = p => `<ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).j
 
 async function copiar(texto, botao, ok) {
   try { await navigator.clipboard.writeText(texto); botao.textContent = ok; }
-  catch (e) { botao.textContent = "Selecione e copie"; }
+  catch (e) { window.prompt("Copie o texto abaixo", texto); }
   setTimeout(() => { botao.textContent = botao.dataset.label || "Copiar pedido"; }, 2200);
 }
 
-function renderQR() {
-  $("#url").textContent = CONFIG.catalogo;
-  try {
-    const qr = qrcode(0, "M"); qr.addData(CONFIG.catalogo); qr.make();
-    $("#qr").innerHTML = qr.createImgTag(6, 0, "QR Code do site RAZAN");
-  } catch (e) { $("#qr").textContent = "QR indisponível"; }
-}
+function renderQR() { $("#url").textContent = CONFIG.catalogo; }
 
 /* ===== Entrada no cosmos: salto curto pelas estrelas, uma vez por dia ===== */
 const hoje = new Date().toISOString().slice(0, 10);
+const porLink = () => PRODUTOS.find(p => "#" + p.quadro === location.hash);
+function abrirPeca() {
+  const p = porLink();
+  if (!p) return false;
+  filtro = p.linha;
+  vista = "3D";
+  montarVitrine(p);
+  requestAnimationFrame(() => $("#cena").scrollIntoView({behavior:"instant"}));
+  return true;
+}
+addEventListener("hashchange", abrirPeca);
+const menu = $("#menu");
+menu.setAttribute("aria-controls","secoes");
+document.addEventListener("click", async e => {
+  const aberto = menu.contains(e.target) && menu.getAttribute("aria-expanded") !== "true";
+  menu.setAttribute("aria-expanded",String(aberto));
+  const btn = e.target.closest("[data-share]");
+  if (!btn) return;
+  const p = PRODUTOS.find(p => p.quadro === btn.dataset.share);
+  const url = CONFIG.catalogo + "p/" + p.quadro + ".html";
+  if (navigator.share) {
+    try { await navigator.share({title:p.nome + " · RAZAN Studio", url}); return; }
+    catch (err) { if (err.name === "AbortError") return; }
+  }
+  await copiar(url, btn, "Link copiado");
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") menu.setAttribute("aria-expanded","false");
+});
+const instalar = $("#instalar");
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  instalar.hidden = false;
+  instalar.onclick = () => { instalar.hidden = true; e.prompt(); };
+});
+
 let warp = false;
 try { warp = podeAnimar() && localStorage.getItem("razan-salto") !== hoje; } catch (e) { warp = podeAnimar(); }
+if (porLink() || innerWidth <= 760) warp = false;
 const DUR_SALTO = 1500;
 let saltoInicio = 0, saltoFim = !warp;
 
@@ -1231,12 +1380,12 @@ function vistasDe(p) {
 const miniaturaDe = p => p.quadro ? `img/face-${p.quadro}.jpg` : (RENDERS[p.id] || (p.fotos && p.fotos[Object.keys(p.fotos)[0]]));
 
 function cartaHTML(p, i) {
-  const img = miniaturaDe(p);
+  const img = miniaturaDe(p)?.replace("img/","mini/");
   const fig = img ? `<img src="${img}" alt="" loading="lazy">` : `<div class="mini">${icone(p.ic)}</div>`;
   return `<button class="carta painel" type="button" role="option" data-i="${i}" aria-selected="false" aria-label="${esc(p.nome)}, ${esc(precoTexto(p))}">${fig}<b>${esc(p.nome)}</b><span>${esc(precoTexto(p))}</span></button>`;
 }
 
-function montarVitrine() {
+function montarVitrine(inicial) {
   lista = PRODUTOS.filter(p => filtro === "todos" || p.linha === filtro);
   $("#chips").innerHTML = LINHAS.map(([k, n]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filtro}">${n} · ${PRODUTOS.filter(p=>p.linha===k).length}</button>`).join("");
   $("#pista").innerHTML = lista.map(cartaHTML).join("");
@@ -1244,7 +1393,7 @@ function montarVitrine() {
   nomes.hidden = lista.length < 2;
   nomes.replaceChildren(...lista.map((p,i)=>new Option(p.nome,i)).sort((a,b)=>a.text.localeCompare(b.text,"pt-BR")));
   nomes.onchange = () => mostrar(Number(nomes.value),1,false);
-  sel = Math.max(0, lista.findIndex(p => p.destaque));
+  sel = Math.max(0, lista.findIndex(p => inicial ? p === inicial : p.destaque));
   mostrar(sel, 1, false);
 }
 
@@ -1277,13 +1426,14 @@ function mostrar(i, dir = 1, animar = true) {
   sel = ((i % n) + n) % n; $("#porNome").value = String(sel);
   const p = lista[sel], vs = vistasDe(p);
   if (!vs.includes(vista)) vista = vs[0] || "";
-  const trocar = animar && podeAnimar() && (anterior !== sel || dir);
+  if (porLink()) history.replaceState(null,"","#"+p.quadro);
+  const trocar = innerWidth > 760 && animar && podeAnimar() && (anterior !== sel || dir);
   const velhaP = camadaP(), velhaT = camadaT();
   if (trocar && velhaP && velhaT) prepararSaida(velhaP, velhaT);
   else { velhaP?.remove(); velhaT?.remove(); }
   posicionarCartas();
   const ct = novaCamada($("#ficha"), "camada-t");
-  ct.innerHTML = `${meta(p)}<h3>${esc(p.nome)}</h3><p class="desc">${esc(p.texto)}</p>${specs(p)}${compra(p)}<span class="cont">${String(sel + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`;
+  ct.innerHTML = `${meta(p)}<h3>${esc(p.nome)}</h3><p class="desc">${esc(p.texto)}</p>${specs(p)}<button type="button" class="btn ghost small" data-share="${p.quadro}" data-label="Compartilhar">Compartilhar</button>${compra(p)}<span class="cont">${String(sel + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`;
   $("#views").innerHTML = vs.length > 1 ? vs.map(v => `<button type="button" aria-pressed="${v === vista}" data-vista="${esc(v)}">${esc(v)}</button>`).join("") : "";
   $("#views").hidden = vs.length < 2;
   pintarMidia(p);
@@ -1293,17 +1443,22 @@ function mostrar(i, dir = 1, animar = true) {
 
 /* Quadro em 3D: frente impressa, moldura com espessura e verso; gira 360° */
 let quadroVivo = null;
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  entry.target.classList.add("detalhada");
+  observer.disconnect();
+}, {rootMargin:"240px"}).observe($("#cena"));
 function montarQuadro(p) {
   const cena = document.createElement("div");
   cena.className = "q3d-cena";
-  cena.innerHTML = `<div class="q3d-sombra"></div><div class="q3d" style="--face:url('img/face-${p.quadro}.jpg')">
+  cena.innerHTML = `<div class="q3d-sombra"></div><div class="q3d" style="--mini:url('mini/face-${p.quadro}.jpg');--face:url('img/face-${p.quadro}.jpg')">
     <div class="f frente"><i class="brilho"></i></div><div class="f verso"></div>
     <div class="f lado esq"></div><div class="f lado dir"></div><div class="f lado cima"></div><div class="f lado baixo"></div></div>`;
   cena.tabIndex = 0;
   cena.setAttribute("role", "img");
   cena.setAttribute("aria-label", `${p.nome} em 3D, com moldura. Arraste ou use as setas para girar em 360 graus.`);
   const q = cena.querySelector(".q3d"), brilho = cena.querySelector(".brilho"), sombra = cena.querySelector(".q3d-sombra");
-  const st = { ry: -24, rx: 6, alvoRy: null, pausa: 0, arr: null, vivo: true, entrada: podeAnimar() ? 1 : 0, medida: 0 };
+  const st = { ry: -24, rx: 6, alvoRy: null, pausa: 0, arr: null, vivo: true, entrada: podeAnimar() && innerWidth > 760 ? 1 : 0, medida: 0 };
   function medir() {
     const w = cena.clientWidth; if (!w || w === st.medida) return; st.medida = w;
     q.style.setProperty("--m", (w / 2) + "px"); q.style.setProperty("--e", Math.max(8, w * .055) + "px");
@@ -1442,7 +1597,7 @@ let autoTimer = 0, vitrineNaTela = false, mexendo = false;
 function pararAuto() { clearTimeout(autoTimer); autoTimer = setTimeout(armarAuto, 9000); }
 function armarAuto() {
   clearTimeout(autoTimer);
-  if (reduzir.matches) return;
+  if (reduzir.matches || innerWidth <= 760 || matchMedia("(pointer:coarse)").matches || porLink()) return;
   autoTimer = setTimeout(() => {
     if (vitrineNaTela && !mexendo && !document.hidden && !$("#catalogo").contains(document.activeElement) && lista.length > 1) mostrar(sel + 1, 1);
     armarAuto();
@@ -1463,7 +1618,7 @@ $("#pista").addEventListener("keydown", e => {
   }
 });
 document.addEventListener("keydown", e => {
-  if (!vitrineNaTela || e.defaultPrevented || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+  if ($("#revisao").open || !vitrineNaTela || e.defaultPrevented || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
   if (document.activeElement?.closest?.(".q3d-cena, canvas, #pista")) return;
   if (e.key === "ArrowRight") { e.preventDefault(); passo(1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); }
@@ -1487,12 +1642,13 @@ function atualizarEncomenda(pulo) {
   let b = bt.querySelector(".badge");
   if (n && !b) { b = document.createElement("span"); b.className = "badge"; bt.append(b); }
   if (b) { b.textContent = n; b.hidden = !n; }
-  bt.setAttribute("aria-label", n ? `Encomenda, ${n} ${n > 1 ? "peças" : "peça"}. Enviar pelo WhatsApp` : "Encomenda vazia");
+  bt.setAttribute("aria-label", n ? `Encomenda, ${n} ${n > 1 ? "peças" : "peça"}. Revisar encomenda` : "Encomenda vazia. Consultar pelo WhatsApp");
   try { localStorage.setItem("razan-encomenda", JSON.stringify(encomenda)); } catch (e) {}
   if (pulo && b && podeAnimar()) b.animate([{ transform: `scale(${n === 1 ? 0 : 1})` }, { transform: "scale(1.35)", offset: .45 }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" });
 }
 function adicionar(p, origem, opcoes) {
   encomenda.push({ id: p.id, ...(opcoes ? { opcoes } : {}) });
+  atualizarEncomenda(false);
   const bt = $("#encomenda");
   const fim = () => {
     atualizarEncomenda(true);
@@ -1519,12 +1675,46 @@ function adicionar(p, origem, opcoes) {
     if (p < 1) requestAnimationFrame(voar); else { voa.remove(); fim(); }
   })(ini);
 }
+const revisao = $("#revisao");
+function linhasPedido() {
+  return encomenda.map(({id, opcoes}) => {
+    const p = PRODUTOS.find(x => x.id === id);
+    return p.nome + " (" + id + ")" + textoOpcoes(opcoes);
+  });
+}
+function revisarPedido() {
+  const lista = $("#itens"), n = encomenda.length;
+  lista.replaceChildren();
+  $("#resumo").textContent = n ? n + (n === 1 ? " peça" : " peças") + " · Valores sob consulta" : "Sua encomenda está vazia.";
+  $("#enviar").hidden = !n;
+  linhasPedido().forEach((linha, i) => {
+    const item = document.createElement("li"), remover = document.createElement("button");
+    item.textContent = linha;
+    remover.textContent = "Remover";
+    remover.setAttribute("aria-label", "Remover " + linha);
+    remover.onclick = () => {
+      encomenda.splice(i, 1);
+      atualizarEncomenda(false);
+      revisarPedido();
+      (lista.children[Math.min(i, encomenda.length - 1)]?.lastElementChild || $("#voltar")).focus();
+    };
+    item.append(remover);
+    lista.append(item);
+  });
+}
+$("#voltar").onclick = () => revisao.close();
 $("#encomenda").addEventListener("click", () => {
-  const nomes = encomenda.map(x => [PRODUTOS.find(p => p.id === x.id), x.opcoes]).filter(([p]) => p).map(([p, o]) => `• ${p.nome} (${p.id})${textoOpcoes(o)}`);
+  if (!encomenda.length) return abrirWhatsApp();
+  revisarPedido();
+  revisao.showModal();
+});
+$("#enviar").onclick = abrirWhatsApp;
+function abrirWhatsApp() {
+  const nomes = linhasPedido().map(linha => "• " + linha);
   const msg = nomes.length ? `Olá, RAZAN! Quero encomendar:\n${nomes.join("\n")}` : "Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.";
   const url = waLink(msg);
   if (url) window.open(url, "_blank", "noopener");
-});
+}
 atualizarEncomenda(false);
 
 document.addEventListener("click", e => {
@@ -1650,6 +1840,32 @@ if (!warp) revelarAbertura();
 
 try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
 if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
-renderLinks(); montarVitrine(); renderQR(); coletar(); tracarConstelacao();
+renderLinks(); if (!abrirPeca()) montarVitrine(); renderQR(); coletar(); tracarConstelacao();
 laco = requestAnimationFrame(quadro);
 </script>
+<script>
+for(const key of ['hq','acao','quadros','dark','musica']){
+ const grupo=PRODUTOS.filter(p=>p.linha===key),nome=LINHAS.find(x=>x[0]===key)[1];
+ document.querySelector('#atalhos').insertAdjacentHTML('beforeend','<a href="#colecao-'+key+'">'+nome+' · '+grupo.length+'</a>');
+ const sec=document.createElement('section');sec.id='colecao-'+key;
+ sec.innerHTML='<h3>'+nome+'</h3><div></div>';
+ for(const p of grupo){
+ const a=document.createElement('a');a.href='#'+p.quadro;
+ a.innerHTML='<img loading="lazy" alt="" src="mini/face-'+p.quadro+'.jpg"><strong></strong><small></small>';
+ a.querySelector('strong').textContent=p.nome;a.querySelector('small').textContent=precoTexto(p);
+ sec.querySelector('div').append(a)
+ }
+ document.querySelector('#grade').append(sec)
+}
+document.querySelectorAll('[data-modelo]').forEach(a=>a.onclick=()=>{
+ const campo=document.querySelector('#pedidoCustom textarea');
+ if(!campo.value.trim()||campo.value===campo.dataset.sugestao){
+ campo.value='Quero uma peça inspirada no projeto '+a.dataset.modelo+'. ';campo.dataset.sugestao=campo.value}
+})
+document.getElementById('pedidoCustom').onsubmit=function(e){
+ e.preventDefault();
+ const a=this.elements.ideia,b=this.elements.medidas;
+ if(!a.value.trim()){a.value='';a.reportValidity();return}
+ window.open(waLink('Olá, RAZAN Studio! Gostaria de um orçamento para impressão 3D.\n'+a.value.trim()+(b.value.trim()?'\nMedidas e quantidade: '+b.value.trim():'')),'_blank','noopener,noreferrer')
+}
+</script></body>
