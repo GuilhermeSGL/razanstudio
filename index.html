@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://guilhermesgl.github.io/razanstudio/">
 <title>RAZAN Studio · Projetos e impressão 3D em Brasília</title>
-<meta name="description" content="Impressão 3D personalizada em Brasília. Quadros com moldura por R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
+<meta name="description" content="Impressão 3D personalizada em Brasília. Quadros com moldura a partir de R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
-<meta property="og:description" content="Impressão 3D personalizada em Brasília. Quadros com moldura por R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
+<meta property="og:description" content="Impressão 3D personalizada em Brasília. Quadros com moldura a partir de R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
 <meta property="og:image" content="https://guilhermesgl.github.io/razanstudio/img/parede-seu-ze-pilintra.jpg">
 <meta property="og:image:alt" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
 <meta property="og:url" content="https://guilhermesgl.github.io/razanstudio/">
@@ -432,6 +432,12 @@ button, a, select { min-height:44px; min-width:44px }
 #grade small{margin-top:auto;color:var(--gold-hi)}
 #atalhos{display:flex;flex-wrap:wrap;gap:10px}#atalhos a{border:1px solid #766531;padding:10px 14px;border-radius:24px;text-decoration:none;color:var(--gold-hi)}
 #grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
+#lancamentos h2{margin:16px 0}#lancamentos img{filter:brightness(1.75) contrast(.96);object-fit:cover}#lancamentos h3{font-size:1.55rem}
+.ambiente{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(127deg,#746657,#e1d7c5 49%,#a49684 83%,#685d51);overflow:hidden}
+.ambiente .arte-emoldurada{position:static;display:block;width:63%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:clamp(5px,.8vw,12px) solid #161513;box-shadow:2px 4px 3px #0007,9px 16px 20px #211a15a3}
+#grade img{border-color:#111;border-radius:0}#grade small{font-weight:600}
+#catalogo,#lancamentos,#projetos{scroll-margin-top:54px}
+#grade a:focus-visible{outline:2px solid var(--gold)}
 </style><header class="top" id="top">
   <div class="shell">
     <a class="mark" href="#inicio" aria-label="RAZAN Studio, início">
@@ -441,7 +447,7 @@ button, a, select { min-height:44px; min-width:44px }
     <nav aria-label="Seções">
       <button type="button" id="menu" class="btn small ghost" aria-expanded="false">Menu</button><div id="secoes">
       <a href="#projetos">Projetos</a><a href="#catalogo">Catálogo</a>
-      <a href="#oficina">Oficina</a>
+      <a href="#lancamentos">Em breve</a>
       <a href="#orcamento">Sob medida</a>
       <a href="#contato">Contato</a></div>
       <button class="cart" id="encomenda" aria-haspopup="dialog" type="button" aria-label="Encomenda vazia">Encomenda</button>
@@ -473,7 +479,7 @@ button, a, select { min-height:44px; min-width:44px }
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 30,00 cada ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.</span>
+        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · a partir de R$ 30,00 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.</span>
       </div>
       <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -508,15 +514,18 @@ button, a, select { min-height:44px; min-width:44px }
 <a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo.png" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
 <a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
 <h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Escolha um quadro para girar a peça e testar cores de moldura.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
-  <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
+  <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
+<p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
+<div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
+<section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
     <div class="shell">
       <div class="sec-head rv">
         <p class="rotulo">Vitrine</p>
         <h2 id="t-cat">Quadros em relevo</h2>
-        <p class="lede">R$ 30,00 por quadro com moldura de 17,33 × 17,33 cm. Frete à parte. Toque em uma imagem para girar a peça, escolher a moldura e montar sua encomenda.</p>
+        <p class="lede">Quadros com moldura de 17,33 × 17,33 cm por R$ 30,00. HQs com traços mais finos custam R$ 50,00. Frete à parte. Toque em uma imagem para girar a peça, escolher a moldura e montar sua encomenda.</p>
         </div>
 <nav id="atalhos" aria-label="Coleções"></nav>
-<div id="grade"></div>
+<div id="grade" aria-label="Todos os quadros"></div>
 <div class="sec-head"><a class="rotulo" href="#catalogo">↑ Todas as coleções</a><h3>Veja a peça em 3D</h3>
 <div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
       </div>
@@ -618,7 +627,7 @@ const CONFIG = {
 };
 
 const HQ = "hq", SV = "servicos", QD = "quadros", T = "terreiro", CG = "conga", TB = "tabacaria", BT = "baralho", AR = "articulados", EN = "encomenda", MN = "miniaturas", VS = "vasos", CS = "casa";
-const NL = {acao:"HQ de ação",dark:"Fantasia sombria",musica:"Música",hq: "Quadros HQ Autorais", servicos: "Modelagem e arquivos 3D", quadros: "Quadros Terreiro e Axé", miniaturas: "Miniaturas", terreiro: "Terreiro e Axé", conga: "Congá Modular", baralho: "Baralho e Tarô", tabacaria: "Tabacaria e Atendimento", articulados: "Articulados", encomenda: "Sob medida", vasos: "Coleção Vasos — em breve", casa: "Casa e costura"};
+const NL = {acao:"HQ de ação",musica:"Música",hq: "Quadros HQ Autorais", servicos: "Modelagem e arquivos 3D", quadros: "Quadros Terreiro e Axé", miniaturas: "Miniaturas", terreiro: "Terreiro e Axé", conga: "Congá Modular", baralho: "Baralho e Tarô", tabacaria: "Tabacaria e Atendimento", articulados: "Articulados", encomenda: "Sob medida", vasos: "Coleção Vasos — em breve", casa: "Casa e costura"};
 const P = (id, nome, linha, texto, specs, preco, status, ic, extra) => ({id, nome, linha, linhaNome: NL[linha], texto, specs, preco, status, ic, ...(extra || {})});
 const Q = (slug, id, nome, texto) => P(id, nome, QD, texto, ["173,3 × 173,3 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
   {quadro: slug, fotos: {"Na parede (simulação)": `img/parede-${slug}.jpg`, "Prévia da peça": `img/peca-${slug}.jpg`}});
@@ -650,7 +659,7 @@ const PRODUTOS = [
   [
     41,
     "O Alquimista das Sombras",
-    "dark",
+    "hq",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
@@ -776,49 +785,49 @@ const PRODUTOS = [
   [
     64,
     "Rosa Negra",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     65,
     "A Rainha dos Corvos",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     66,
     "Dama da Lanterna",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     67,
     "O Guardião do Bosque",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     68,
     "A Chave do Jardim",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     69,
     "O Oráculo da Noite",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     70,
     "O Senhor das Raízes",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
     71,
     "O Mago dos Arcos",
-    "dark",
+    "quadros",
     "Luz e sombra destacam os detalhes deste retrato em relevo."
   ],
   [
@@ -856,7 +865,13 @@ const PRODUTOS = [
     {quadro:"q"+id,fotos:{"Arte frontal":"img/face-q"+id+".jpg"}})),
  ];
 
-for (const p of PRODUTOS) p.preco = VALOR_QUADRO.toFixed(2).replace(".",",");
+const detalheFino=new Set(["hq-auralis","hq-aco-solar","hq-eco-da-serra","hq-granito","hq-orbel","q41"]);
+for(const p of PRODUTOS){
+ p.valor=detalheFino.has(p.quadro)?50:VALOR_QUADRO;
+ p.preco=p.valor.toFixed(2).replace(".",",");
+ if(detalheFino.has(p.quadro))p.specs=[...p.specs,"HQ de traço fino"];
+ if(!Object.keys(p.fotos).some(k=>k.startsWith("Na parede")))p.fotos={"Na parede (simulação)":'img/face-'+p.quadro+'.jpg',...p.fotos};
+}
 // Em teste de impressão (08/12/2026): voltam para a vitrine quando cada peça for impressa e aprovada pelo dono.
 const EM_TESTE = [
   // 01/12/2026: caixas de tarô v04 saíram (reprovadas; refazer igual à referência). 30/11/2026: catálogo oficial só com o que foi aprovado (impresso aqui e testado) + linha Tabacaria aprovada pelo dono.
@@ -994,7 +1009,7 @@ const EM_ESPERA = [
     ["até 175 mm por peça (maiores em partes)", "PLA em até 4 cores"], "", "Orçamento", "medida")
 ];
 
-const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["dark", "Fantasia sombria"], ["musica", "Música"]];
+const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["musica", "Música"]];
 
 /* ===== Modelos 3D reais das peças aprovadas (mesmos da vitrine imersiva aprovada em 08/12) ===== */
 const MODELOS = { "PEC-005": "img/PEC-005-3d.js", "PEC-006": "img/PEC-006-3d.js", "PEC-007": "img/PEC-007-3d.js", "PEC-008": "img/PEC-008-3d.js", "PEC-010": "img/PEC-010-3d.js" };
@@ -1529,7 +1544,9 @@ function pintarMidia(p) {
   visor.usar(null);
   if (p.fotos && p.fotos[vista]) {
     const img = new Image(); img.className = "foto" + (vista.startsWith("Na parede") ? " parede" : ""); img.alt = `${p.nome}, ${vista.toLowerCase()}`; img.src = p.fotos[vista];
-    camada.replaceChildren(img);
+    if(vista.startsWith("Na parede") && p.fotos[vista].includes("/face-")){
+ const parede=document.createElement('div');parede.className='ambiente';img.className='arte-emoldurada';parede.append(img);camada.replaceChildren(parede);
+ }else camada.replaceChildren(img);
     if (podeAnimar() && !trocaAtiva) img.animate([{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: suave });
   } else {
     camada.innerHTML = `<div class="icon-art">${icone(p.ic)}</div>`;
@@ -1678,7 +1695,7 @@ function adicionar(p, origem, opcoes) {
   })(ini);
 }
 const revisao = $("#revisao");
-function subtotalQuadros(){return "R$ "+(encomenda.length*VALOR_QUADRO).toFixed(2).replace(".",",")}
+function subtotalQuadros(){return "R$ "+(encomenda.reduce((sum,item)=>sum+PRODUTOS.find(p=>p.id===item.id).valor,0)).toFixed(2).replace(".",",")}
 function linhasPedido() {
   return encomenda.map(({id, opcoes}) => {
     const p = PRODUTOS.find(x => x.id === id);
@@ -1730,7 +1747,7 @@ document.addEventListener("click", e => {
   const add = e.target.closest("[data-add]");
   if (add) { const p = PRODUTOS.find(x => x.id === add.dataset.add); if (p) adicionar(p, camadaP() || $("#cena"), lerOpcoes(add)); pararAuto(); return; }
   const pedir = e.target.closest("[data-pedir]");
-  if (pedir) { const p = PRODUTOS.find(x => x.id === pedir.dataset.pedir); const o = lerOpcoes(pedir); if (p && o) pedir.href = waLink(`Olá, RAZAN! Tenho interesse em: ${p.nome} (${p.id})${textoOpcoes(o)}.`); return; }
+  if (pedir) { const p = PRODUTOS.find(x => x.id === pedir.dataset.pedir); const o = lerOpcoes(pedir); if (p && o) pedir.href = waLink(`Olá, RAZAN! Tenho interesse em: ${p.nome} (${p.id})${textoOpcoes(o)} · ${precoTexto(p)}.`); return; }
   const m = e.target.closest("[data-msg]");
   if (m) copiar(m.dataset.msg, m, "Pedido copiado");
 });
@@ -1847,15 +1864,15 @@ renderLinks(); if (!abrirPeca()) montarVitrine(); renderQR(); coletar(); tracarC
 laco = requestAnimationFrame(quadro);
 </script>
 <script>
-for(const key of ['hq','acao','quadros','dark','musica']){
+for(const key of ['hq','acao','quadros','musica']){
  const grupo=PRODUTOS.filter(p=>p.linha===key),nome=LINHAS.find(x=>x[0]===key)[1];
  document.querySelector('#atalhos').insertAdjacentHTML('beforeend','<a href="#colecao-'+key+'">'+nome+' · '+grupo.length+'</a>');
  const sec=document.createElement('section');sec.id='colecao-'+key;
  sec.innerHTML='<h3>'+nome+'</h3><div></div>';
  for(const p of grupo){
- const a=document.createElement('a');a.href='#'+p.quadro;
+ const a=document.createElement('a');a.href='#'+p.quadro;a.addEventListener('click',()=>{if(location.hash===a.hash)abrirPeca()});
  a.innerHTML='<img loading="lazy" alt="" src="mini/face-'+p.quadro+'.jpg"><strong></strong><small></small>';
- a.querySelector('strong').textContent=p.nome;a.querySelector('small').textContent=precoTexto(p);
+ a.querySelector('strong').textContent=p.nome;a.querySelector('small').textContent=precoTexto(p)+(detalheFino.has(p.quadro)?' · Traço fino':'');
  sec.querySelector('div').append(a)
  }
  document.querySelector('#grade').append(sec)
