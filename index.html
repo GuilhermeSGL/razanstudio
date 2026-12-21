@@ -432,16 +432,15 @@ button, a, select { min-height:44px; min-width:44px }
 #grade small{margin-top:auto;color:var(--gold-hi)}
 /* Coleções em pastas: a vitrine mostra apenas o conteúdo escolhido. */
 #atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;padding-top:8px}
-#atalhos .pasta{position:relative;min-width:0;display:flex;flex-direction:column;overflow:visible;border:1px solid #766531;border-radius:4px 12px 12px 12px;background:linear-gradient(155deg,#28262a,#11111b 75%);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-#atalhos .pasta::before{content:"";position:absolute;top:-9px;left:-1px;width:44%;height:9px;background:#66552a;border:1px solid #766531;border-bottom:0;border-radius:5px 9px 0 0}
+#atalhos .pasta{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 10px 16px;border:1px solid #766531;border-radius:8px;background:#14141dbe;color:inherit;text-align:center;text-decoration:none;transition:border-color .2s,background .2s}
 #atalhos .pasta:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
-#atalhos .pasta:hover{border-color:var(--gold-hi);transform:translateY(-2px)}
-#atalhos .pasta-capa{display:grid;place-items:center;aspect-ratio:1.35;min-width:0;padding:12px;background:radial-gradient(ellipse,#383638,#1b1b24 78%);border-radius:4px 11px 0 0}
-#atalhos .pasta-capa img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;aspect-ratio:1.35;filter:drop-shadow(0 5px 8px #0009)}
-#atalhos .pasta-info{display:flex;flex-direction:column;gap:5px;padding:14px;min-height:90px}
+#atalhos .pasta:hover{border-color:var(--gold-hi);background:#262316}
+#atalhos .pasta-icone{position:relative;width:clamp(62px,11vw,112px);aspect-ratio:1.45;display:block;isolation:isolate;margin-top:10px}
+#atalhos .pasta-icone::before{content:"";position:absolute;inset:0 0 0;border-radius:7px;background:#ad8029;border:1px solid #d7ad50;z-index:-1;clip-path:polygon(0 0,43% 0,53% 17%,100% 17%,100% 100%,0 100%)}
+#atalhos .pasta-icone::after{content:"";position:absolute;inset:24% 0 0;background:linear-gradient(145deg,#f0d38b,#be9039);border:1px solid #e5bd62;border-radius:5px 5px 7px 7px;box-shadow:0 3px 9px #0006}
+#atalhos .pasta-info{display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0}
 #atalhos .pasta-info strong{font-size:clamp(.95rem,2vw,1.12rem);line-height:1.25}
-#atalhos .pasta-info small{display:flex;justify-content:space-between;align-items:center;color:var(--gold-hi);font-size:.83rem}
-#atalhos .pasta-info small span{font-size:1.15rem}
+#atalhos .pasta-info small{color:var(--silver);font-size:.82rem}
 #grade .voltar-colecoes,#visualizador-colecao .voltar-colecoes{display:inline-flex;align-items:center;gap:8px;color:var(--gold-hi);font-weight:600;line-height:1.35;text-decoration:none;padding:10px 0;min-height:44px;flex-direction:row}
 #grade .colecao-titulo{margin:8px 0 20px;font-size:clamp(1.45rem,4vw,2rem)}
 #grade .colecao-titulo small{display:block;font:400 .875rem/1.4 var(--sans, sans-serif);color:var(--silver);margin-top:6px}
@@ -449,7 +448,23 @@ button, a, select { min-height:44px; min-width:44px }
 #visualizador-colecao{scroll-margin-top:88px}
 #visualizador-colecao>.sec-head{margin-bottom:24px;gap:10px}
 @media(max-width:800px){#atalhos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
-@media(max-width:480px){#atalhos .pasta-capa{padding:8px}#atalhos .pasta-info{padding:12px;min-height:80px}#grade section>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+@media(max-width:480px){#atalhos .pasta{padding:16px 8px 14px}#grade section>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+#grade .quadro-item{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:1rem;line-height:1.3;scroll-margin-top:90px}
+#grade .quadro-item img{display:block;height:auto}
+#grade .quadro-item strong{overflow-wrap:anywhere}
+#grade .quadro-item small{margin-top:0}
+#grade .quadro-item .encomendar-quadro{align-self:stretch;margin-top:auto;padding:8px 5px;min-height:42px;font-size:.86rem;line-height:1.25;white-space:normal}
+#pedido-quadro{margin:auto;width:min(92vw,440px);max-height:85dvh;padding:20px;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:14px;overscroll-behavior:contain;overflow:auto}
+#pedido-quadro::backdrop{background:#07070dd9}
+#pedido-quadro h2{margin:0;font-size:1.4rem}
+#pedido-quadro .pedido-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+#pedido-quadro .pedido-fechar{background:none;color:var(--gold-hi);border:1px solid #766531;border-radius:8px;min-width:44px;min-height:44px;font:inherit;cursor:pointer}
+#pedido-quadro .buy{margin-top:16px;display:grid;gap:14px}
+#pedido-quadro .buy-acoes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#pedido-quadro .buy-acoes .btn{white-space:normal;text-align:center;min-height:44px}
+#pedido-quadro .opcoes{grid-template-columns:minmax(0,1fr)}
+#pedido-quadro .opcoes select{font-size:16px;min-height:42px}
+#pedido-quadro :focus-visible,#grade button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 #grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
 #lancamentos h2{margin:16px 0}#lancamentos img{filter:brightness(1.75) contrast(.96);object-fit:cover}#lancamentos h3{font-size:1.55rem}
 .ambiente{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(127deg,#746657,#e1d7c5 49%,#a49684 83%,#685d51);overflow:hidden}
@@ -508,6 +523,7 @@ button, a, select { min-height:44px; min-width:44px }
 <ol id="itens"></ol>
 <footer><button id="voltar" autofocus>Voltar à vitrine</button><button id="enviar">Abrir WhatsApp</button></footer>
 </dialog>
+<dialog id="pedido-quadro" aria-labelledby="pedido-quadro-titulo"><div class="pedido-topo"><h2 id="pedido-quadro-titulo">Encomendar quadro</h2><button type="button" class="pedido-fechar" aria-label="Fechar encomenda">×</button></div><div id="pedido-quadro-opcoes"></div></dialog>
 
 <main>
 
@@ -560,7 +576,7 @@ button, a, select { min-height:44px; min-width:44px }
   <section class="sec" id="projetos"><div class="shell"><p class="rotulo">Portfólio · RAZAN Studio</p><h2>Projetos em destaque</h2><p class="lede">Conheça alguns trabalhos do estúdio. Você pode pedir uma adaptação ou propor um projeto completamente diferente.</p><div class="sacra">
 <a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
 <a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
-<h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Escolha um quadro para girar a peça e testar cores de moldura.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
+<h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Conheça os quadros nas respectivas coleções.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 35,99 · Ver coleção ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 35,99 · Ver coleção ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 35,99 · Ver coleção ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
   <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
 <p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
 <div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
@@ -573,7 +589,7 @@ button, a, select { min-height:44px; min-width:44px }
         </div>
 <nav id="atalhos" aria-label="Coleções"></nav>
 <div id="grade" aria-label="Quadros da coleção" hidden></div>
-<div id="visualizador-colecao" hidden>
+<div id="visualizador-colecao" hidden inert aria-hidden="true">
 <div class="sec-head"><a class="voltar-colecoes" id="voltar-colecao" href="#catalogo">← Voltar à coleção</a><h3>Veja a peça em 3D</h3>
 <div class="filters" role="group" aria-label="Filtrar por linha" id="chips" hidden></div><select id="porNome" aria-label="Escolher outro quadro da coleção"></select>
       </div>
@@ -1110,7 +1126,7 @@ function opcoesHTML(p) {
   return `<fieldset class="opcoes"><legend>Escolha</legend>${sel("fixacao", "Fixação na parede", OPCOES.fixacao)}${sel("cor", "Moldura e fundo", OPCOES.cor)}</fieldset>`;
 }
 function lerOpcoes(el) {
-  const caixa = el.closest(".camada-t");
+  const caixa = el.closest(".camada-t, #pedido-quadro");
   if (!caixa) return null;
   const f = caixa.querySelector('[data-op="fixacao"]'), c = caixa.querySelector('[data-op="cor"]');
   return f && c ? { fixacao: f.value, cor: c.value } : null;
@@ -1144,25 +1160,9 @@ function renderQR() { $("#url").textContent = CONFIG.catalogo; }
 /* ===== Entrada no cosmos: salto curto pelas estrelas, uma vez por dia ===== */
 const hoje = new Date().toISOString().slice(0, 10);
 const porLink = () => PRODUTOS.find(p => "#" + p.quadro === location.hash);
-function abrirPeca() {
-  const p = porLink();
-  if (!p) return false;
-  $("#atalhos").hidden = true;
-  $("#grade").hidden = true;
-  $("#visualizador-colecao").hidden = false;
-  const voltar = $("#voltar-colecao");
-  voltar.href = "#colecao-" + p.linha;
-  voltar.textContent = "← " + LINHAS.find(([k])=>k===p.linha)[1];
-  filtro = p.linha;
-  vista = "3D";
-  encerrarTroca();
-  montarVitrine(p);
-  requestAnimationFrame(() => $("#visualizador-colecao").scrollIntoView({behavior:"instant",block:"start"}));
-  return true;
-}
 function navegarColecoes() {
-  if (abrirPeca()) return;
-  const key = LINHAS.find(([k])=>location.hash==="#colecao-"+k)?.[0];
+  const p = porLink();
+  const key = p?.linha || LINHAS.find(([k])=>location.hash==="#colecao-"+k)?.[0];
   $("#visualizador-colecao").hidden = true;
   $("#atalhos").hidden = Boolean(key);
   $("#grade").hidden = !key;
@@ -1810,8 +1810,31 @@ document.addEventListener("click", e => {
   if (carta && !trilhoArrastou) { const i = +carta.dataset.i; if (i !== sel) { mostrar(i, i > sel ? 1 : -1); pararAuto(); } return; }
   const v = e.target.closest("[data-vista]");
   if (v) { vista = v.dataset.vista; $("#views").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === v)); pintarMidia(lista[sel]); pararAuto(); return; }
+  const encomendar = e.target.closest("[data-encomendar-quadro]");
+  if (encomendar) {
+    const p = PRODUTOS.find(x=>x.id===encomendar.dataset.encomendarQuadro);
+    if (!p) return;
+    const dialog = $("#pedido-quadro");
+    $("#pedido-quadro-titulo").textContent = p.nome;
+    $("#pedido-quadro-opcoes").innerHTML = compra(p);
+    dialog.showModal();
+    return;
+  }
   const add = e.target.closest("[data-add]");
-  if (add) { const p = PRODUTOS.find(x => x.id === add.dataset.add); if (p) adicionar(p, camadaP() || $("#cena"), lerOpcoes(add)); pararAuto(); return; }
+  if (add) {
+    const p = PRODUTOS.find(x => x.id === add.dataset.add);
+    if (p) {
+      const dialog = add.closest("#pedido-quadro");
+      const opcoes = lerOpcoes(add);
+      if (dialog) {
+        const card = document.getElementById("quadro-"+p.quadro);
+        dialog.close();
+        adicionar(p, card?.querySelector("img") || card || $("#encomenda"), opcoes);
+        $("#aviso").textContent = p.nome + " adicionado à encomenda.";
+      } else adicionar(p, camadaP() || $("#cena"), opcoes);
+    }
+    pararAuto(); return;
+  }
   const pedir = e.target.closest("[data-pedir]");
   if (pedir) { const p = PRODUTOS.find(x => x.id === pedir.dataset.pedir); const o = lerOpcoes(pedir); if (p && o) pedir.href = waLink(`Olá, RAZAN! Tenho interesse em: ${p.nome} (${p.id})${textoOpcoes(o)} · ${precoTexto(p)}.`); return; }
   const m = e.target.closest("[data-msg]");
@@ -1924,6 +1947,7 @@ if (!warp) revelarAbertura();
 try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
 if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
 renderLinks();
+$("#pedido-quadro .pedido-fechar").onclick = ()=>$("#pedido-quadro").close();
 for (const [key,nome] of LINHAS) {
   const grupo = PRODUTOS.filter(p=>p.linha===key);
   if (!grupo.length) continue;
@@ -1931,10 +1955,9 @@ for (const [key,nome] of LINHAS) {
   pasta.className = "pasta";
   pasta.href = "#colecao-"+key;
   pasta.setAttribute("aria-label",nome+", "+grupo.length+" quadros");
-  pasta.innerHTML = '<div class="pasta-capa"><img loading="lazy" width="360" height="266" alt=""></div><div class="pasta-info"><strong></strong><small><b></b><span aria-hidden="true">→</span></small></div>';
-  pasta.querySelector("img").src = "mini/face-"+grupo[0].quadro+".jpg";
+  pasta.innerHTML = '<span class="pasta-icone" aria-hidden="true"></span><div class="pasta-info"><strong></strong><small></small></div>';
   pasta.querySelector("strong").textContent = nome;
-  pasta.querySelector("b").textContent = grupo.length+" quadros";
+  pasta.querySelector("small").textContent = grupo.length+" quadros";
   $("#atalhos").append(pasta);
   const sec = document.createElement("section");
   sec.id = "colecao-"+key;
@@ -1944,13 +1967,19 @@ for (const [key,nome] of LINHAS) {
   const count = document.createElement("small"); count.textContent = grupo.length+" quadros · R$ 35,99 cada";
   sec.querySelector("h3").append(count);
   for (const p of grupo) {
-    const a = document.createElement("a");
-    a.href = "#"+p.quadro;
-    a.innerHTML = '<img loading="lazy" width="320" height="320" alt=""><strong></strong><small></small>';
-    a.querySelector("img").src = "mini/face-"+p.quadro+".jpg";
-    a.querySelector("strong").textContent = p.nome;
-    a.querySelector("small").textContent = precoTexto(p);
-    sec.querySelector(".colecao-grid").append(a);
+    const card = document.createElement("article");
+    card.className = "quadro-item";
+    card.id = "quadro-"+p.quadro;
+    card.innerHTML = '<img loading="lazy" width="320" height="320" alt=""><strong></strong><small></small><button class="btn ghost encomendar-quadro" type="button" aria-haspopup="dialog">Encomendar</button>';
+    const img = card.querySelector("img");
+    img.src = "mini/face-"+p.quadro+".jpg";
+    img.alt = p.nome;
+    card.querySelector("strong").textContent = p.nome;
+    card.querySelector("small").textContent = precoTexto(p);
+    const btn = card.querySelector("button");
+    btn.dataset.encomendarQuadro = p.id;
+    btn.setAttribute("aria-label","Encomendar "+p.nome);
+    sec.querySelector(".colecao-grid").append(card);
   }
   $("#grade").append(sec);
 }
