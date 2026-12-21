@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://guilhermesgl.github.io/razanstudio/">
 <title>RAZAN Studio · Projetos e impressão 3D em Brasília</title>
-<meta name="description" content="Impressão 3D personalizada em Brasília. Quadros com moldura a partir de R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
+<meta name="description" content="Impressão 3D personalizada em Brasília. Quadros com moldura R$ 35,99. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
-<meta property="og:description" content="Impressão 3D personalizada em Brasília. Quadros com moldura a partir de R$ 30,00. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
+<meta property="og:description" content="Impressão 3D personalizada em Brasília. Quadros com moldura R$ 35,99. Criamos também presentes, imagens religiosas e peças funcionais sob medida.">
 <meta property="og:image" content="https://guilhermesgl.github.io/razanstudio/img/parede-seu-ze-pilintra.jpg">
 <meta property="og:image:alt" content="RAZAN Studio · Projetos e impressão 3D em Brasília">
 <meta property="og:url" content="https://guilhermesgl.github.io/razanstudio/">
@@ -430,7 +430,26 @@ button, a, select { min-height:44px; min-width:44px }
 #grade img{width:100%;aspect-ratio:1;object-fit:contain;background:#101018;border:6px solid #272735;border-radius:4px}
 #grade a:hover img,#grade a:focus img{border-color:var(--gold)}
 #grade small{margin-top:auto;color:var(--gold-hi)}
-#atalhos{display:flex;flex-wrap:wrap;gap:10px}#atalhos a{border:1px solid #766531;padding:10px 14px;border-radius:24px;text-decoration:none;color:var(--gold-hi)}
+/* Coleções em pastas: a vitrine mostra apenas o conteúdo escolhido. */
+#atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;padding-top:8px}
+#atalhos .pasta{position:relative;min-width:0;display:flex;flex-direction:column;overflow:visible;border:1px solid #766531;border-radius:4px 12px 12px 12px;background:linear-gradient(155deg,#28262a,#11111b 75%);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+#atalhos .pasta::before{content:"";position:absolute;top:-9px;left:-1px;width:44%;height:9px;background:#66552a;border:1px solid #766531;border-bottom:0;border-radius:5px 9px 0 0}
+#atalhos .pasta:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+#atalhos .pasta:hover{border-color:var(--gold-hi);transform:translateY(-2px)}
+#atalhos .pasta-capa{display:grid;place-items:center;aspect-ratio:1.35;min-width:0;padding:12px;background:radial-gradient(ellipse,#383638,#1b1b24 78%);border-radius:4px 11px 0 0}
+#atalhos .pasta-capa img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;aspect-ratio:1.35;filter:drop-shadow(0 5px 8px #0009)}
+#atalhos .pasta-info{display:flex;flex-direction:column;gap:5px;padding:14px;min-height:90px}
+#atalhos .pasta-info strong{font-size:clamp(.95rem,2vw,1.12rem);line-height:1.25}
+#atalhos .pasta-info small{display:flex;justify-content:space-between;align-items:center;color:var(--gold-hi);font-size:.83rem}
+#atalhos .pasta-info small span{font-size:1.15rem}
+#grade .voltar-colecoes,#visualizador-colecao .voltar-colecoes{display:inline-flex;align-items:center;gap:8px;color:var(--gold-hi);font-weight:600;line-height:1.35;text-decoration:none;padding:10px 0;min-height:44px;flex-direction:row}
+#grade .colecao-titulo{margin:8px 0 20px;font-size:clamp(1.45rem,4vw,2rem)}
+#grade .colecao-titulo small{display:block;font:400 .875rem/1.4 var(--sans, sans-serif);color:var(--silver);margin-top:6px}
+#grade section{margin-top:8px}
+#visualizador-colecao{scroll-margin-top:88px}
+#visualizador-colecao>.sec-head{margin-bottom:24px;gap:10px}
+@media(max-width:800px){#atalhos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media(max-width:480px){#atalhos .pasta-capa{padding:8px}#atalhos .pasta-info{padding:12px;min-height:80px}#grade section>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
 #grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
 #lancamentos h2{margin:16px 0}#lancamentos img{filter:brightness(1.75) contrast(.96);object-fit:cover}#lancamentos h3{font-size:1.55rem}
 .ambiente{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(127deg,#746657,#e1d7c5 49%,#a49684 83%,#685d51);overflow:hidden}
@@ -507,7 +526,7 @@ button, a, select { min-height:44px; min-width:44px }
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · a partir de R$ 30,00 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span>
+        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 35,99 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span>
       </div>
       <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -541,7 +560,7 @@ button, a, select { min-height:44px; min-width:44px }
   <section class="sec" id="projetos"><div class="shell"><p class="rotulo">Portfólio · RAZAN Studio</p><h2>Projetos em destaque</h2><p class="lede">Conheça alguns trabalhos do estúdio. Você pode pedir uma adaptação ou propor um projeto completamente diferente.</p><div class="sacra">
 <a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
 <a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
-<h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Escolha um quadro para girar a peça e testar cores de moldura.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 30,00 · Ver em 3D ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
+<h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Escolha um quadro para girar a peça e testar cores de moldura.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 35,99 · Ver em 3D ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
   <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
 <p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
 <div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
@@ -550,12 +569,13 @@ button, a, select { min-height:44px; min-width:44px }
       <div class="sec-head rv">
         <p class="rotulo">Vitrine</p>
         <h2 id="t-cat">Quadros em relevo</h2>
-        <p class="lede">Quadros com moldura de 17,33 × 17,33 cm por R$ 30,00. HQs com traços mais finos custam R$ 50,00. Frete à parte. Toque em uma imagem para girar a peça, escolher a moldura e montar sua encomenda.</p>
+        <p class="lede">Quadros com moldura de 17,33 × 17,33 cm por R$ 35,99. Frete à parte. Abra uma coleção e escolha seu quadro.</p>
         </div>
 <nav id="atalhos" aria-label="Coleções"></nav>
-<div id="grade" aria-label="Todos os quadros"></div>
-<div class="sec-head"><a class="rotulo" href="#catalogo">↑ Todas as coleções</a><h3>Veja a peça em 3D</h3>
-<div class="filters" role="group" aria-label="Filtrar por linha" id="chips"></div><select id="porNome" aria-label="Escolher peça pelo nome"></select>
+<div id="grade" aria-label="Quadros da coleção" hidden></div>
+<div id="visualizador-colecao" hidden>
+<div class="sec-head"><a class="voltar-colecoes" id="voltar-colecao" href="#catalogo">← Voltar à coleção</a><h3>Veja a peça em 3D</h3>
+<div class="filters" role="group" aria-label="Filtrar por linha" id="chips" hidden></div><select id="porNome" aria-label="Escolher outro quadro da coleção"></select>
       </div>
       <div class="palco rv">
         <div class="cena painel" id="cena">
@@ -570,6 +590,7 @@ button, a, select { min-height:44px; min-width:44px }
         <button class="seta" id="ant" type="button" aria-label="Peça anterior">←</button>
         <div class="trilho" id="trilho"><div class="pista" id="pista" role="listbox" aria-label="Peças da vitrine"></div></div>
         <button class="seta" id="prox" type="button" aria-label="Próxima peça">→</button>
+      </div>
       </div>
     </div>
   </section>
@@ -662,7 +683,7 @@ const Q = (slug, id, nome, texto) => P(id, nome, QD, texto, ["173,3 × 173,3 mm 
 // Quadros HQ autorais (personagens próprios): mesma placa 166 × 166 mm, sem foto de peça ainda.
 const QH = (slug, id, nome, texto) => P(id, nome, HQ, texto, ["173,3 × 173,3 mm com moldura", "arte de 166 × 166 mm em relevo", "PLA preto e branco", "impresso na Bambu Lab A1 mini"], "", "Sob encomenda", "figura",
   {quadro: slug, fotos: {"Na parede (simulação)": `img/parede-${slug}.jpg`}});
-const VALOR_QUADRO = 30;
+const VALOR_QUADRO = 35.99;
 const PRODUTOS = [
   // 08/12/2026: à venda = quadros Terreiro e Axé (aprovados pelo dono) + Sob medida. Tabacaria saiu até cada peça ser impressa e testada (ver EM_TESTE).
   Q("seu-ze-pilintra", "QD-ZE", "Seu Zé Pilintra", "Retrato em traço de xilogravura com terno branco, bengala e os Arcos da Lapa."),
@@ -895,7 +916,7 @@ const PRODUTOS = [
 
 const detalheFino=new Set(["hq-auralis","hq-aco-solar","hq-eco-da-serra","hq-granito","hq-orbel","q41"]);
 for(const p of PRODUTOS){
- p.valor=detalheFino.has(p.quadro)?50:VALOR_QUADRO;
+ p.valor=VALOR_QUADRO;
  p.preco=p.valor.toFixed(2).replace(".",",");
  if(detalheFino.has(p.quadro))p.specs=[...p.specs,"HQ de traço fino"];
  if(!Object.keys(p.fotos).some(k=>k.startsWith("Na parede")))p.fotos={"Na parede (simulação)":'img/face-'+p.quadro+'.jpg',...p.fotos};
@@ -1037,7 +1058,7 @@ const EM_ESPERA = [
     ["até 175 mm por peça (maiores em partes)", "PLA em até 4 cores"], "", "Orçamento", "medida")
 ];
 
-const LINHAS = [["quadros", "Terreiro e Axé"], ["hq", "HQ autoral"], ["acao", "HQ de ação"], ["musica", "Música"]];
+const LINHAS = [["hq", "HQ autoral"], ["acao", "HQ de ação"], ["quadros", "Terreiro e Axé"], ["musica", "Música"]];
 
 /* ===== Modelos 3D reais das peças aprovadas (mesmos da vitrine imersiva aprovada em 08/12) ===== */
 const MODELOS = { "PEC-005": "img/PEC-005-3d.js", "PEC-006": "img/PEC-006-3d.js", "PEC-007": "img/PEC-007-3d.js", "PEC-008": "img/PEC-008-3d.js", "PEC-010": "img/PEC-010-3d.js" };
@@ -1126,13 +1147,30 @@ const porLink = () => PRODUTOS.find(p => "#" + p.quadro === location.hash);
 function abrirPeca() {
   const p = porLink();
   if (!p) return false;
+  $("#atalhos").hidden = true;
+  $("#grade").hidden = true;
+  $("#visualizador-colecao").hidden = false;
+  const voltar = $("#voltar-colecao");
+  voltar.href = "#colecao-" + p.linha;
+  voltar.textContent = "← " + LINHAS.find(([k])=>k===p.linha)[1];
   filtro = p.linha;
   vista = "3D";
+  encerrarTroca();
   montarVitrine(p);
-  requestAnimationFrame(() => $("#cena").scrollIntoView({behavior:"instant"}));
+  requestAnimationFrame(() => $("#visualizador-colecao").scrollIntoView({behavior:"instant",block:"start"}));
   return true;
 }
-addEventListener("hashchange", abrirPeca);
+function navegarColecoes() {
+  if (abrirPeca()) return;
+  const key = LINHAS.find(([k])=>location.hash==="#colecao-"+k)?.[0];
+  $("#visualizador-colecao").hidden = true;
+  $("#atalhos").hidden = Boolean(key);
+  $("#grade").hidden = !key;
+  for (const s of $("#grade").querySelectorAll("section")) s.hidden = s.id !== "colecao-"+key;
+  if (key) requestAnimationFrame(()=>$("#colecao-"+key).scrollIntoView({behavior:"instant",block:"start"}));
+  else if(location.hash==="#catalogo") requestAnimationFrame(()=>$("#catalogo").scrollIntoView({behavior:"instant",block:"start"}));
+}
+addEventListener("hashchange", navegarColecoes);
 const menu = $("#menu");
 menu.setAttribute("aria-controls","secoes");
 document.addEventListener("click", async e => {
@@ -1160,7 +1198,7 @@ addEventListener("beforeinstallprompt", e => {
 
 let warp = false;
 try { warp = podeAnimar() && localStorage.getItem("razan-salto") !== hoje; } catch (e) { warp = podeAnimar(); }
-if (porLink() || innerWidth <= 760) warp = false;
+if (porLink() || location.hash.startsWith("#colecao-") || location.hash==="#catalogo" || innerWidth <= 760) warp = false;
 const DUR_SALTO = 1500;
 let saltoInicio = 0, saltoFim = !warp;
 
@@ -1799,10 +1837,7 @@ $("#copy").addEventListener("click", e => copiar(CONFIG.catalogo, e.currentTarge
     const mini = criarVisor($("#dia-3d"), { auto: .5, zoom: .78, arrastar: false });
     carregarModelo(p.id).then(partes => partes && mini.usar(prepararMalha(p.id, partes))).catch(() => {});
   }
-  $("#dia").addEventListener("click", () => {
-    filtro = p.linha; montarVitrine();
-    const i = lista.findIndex(x => x.id === p.id); if (i >= 0) mostrar(i, 1, false);
-  });
+  $("#dia").href = "#" + p.quadro;
 })();
 
 /* ===== Constelação ligando os painéis da Oficina ===== */
@@ -1888,23 +1923,42 @@ if (!warp) revelarAbertura();
 
 try { filtro = localStorage.getItem("razan-filtro") || "quadros"; } catch (e) {}
 if (!LINHAS.some(l => l[0] === filtro)) filtro = "quadros";
-renderLinks(); if (!abrirPeca()) montarVitrine(); renderQR(); coletar(); tracarConstelacao();
+renderLinks();
+for (const [key,nome] of LINHAS) {
+  const grupo = PRODUTOS.filter(p=>p.linha===key);
+  if (!grupo.length) continue;
+  const pasta = document.createElement("a");
+  pasta.className = "pasta";
+  pasta.href = "#colecao-"+key;
+  pasta.setAttribute("aria-label",nome+", "+grupo.length+" quadros");
+  pasta.innerHTML = '<div class="pasta-capa"><img loading="lazy" width="360" height="266" alt=""></div><div class="pasta-info"><strong></strong><small><b></b><span aria-hidden="true">→</span></small></div>';
+  pasta.querySelector("img").src = "mini/face-"+grupo[0].quadro+".jpg";
+  pasta.querySelector("strong").textContent = nome;
+  pasta.querySelector("b").textContent = grupo.length+" quadros";
+  $("#atalhos").append(pasta);
+  const sec = document.createElement("section");
+  sec.id = "colecao-"+key;
+  sec.hidden = true;
+  sec.innerHTML = '<a class="voltar-colecoes" href="#catalogo">← Todas as coleções</a><h3 class="colecao-titulo"></h3><div class="colecao-grid"></div>';
+  sec.querySelector("h3").textContent = nome;
+  const count = document.createElement("small"); count.textContent = grupo.length+" quadros · R$ 35,99 cada";
+  sec.querySelector("h3").append(count);
+  for (const p of grupo) {
+    const a = document.createElement("a");
+    a.href = "#"+p.quadro;
+    a.innerHTML = '<img loading="lazy" width="320" height="320" alt=""><strong></strong><small></small>';
+    a.querySelector("img").src = "mini/face-"+p.quadro+".jpg";
+    a.querySelector("strong").textContent = p.nome;
+    a.querySelector("small").textContent = precoTexto(p);
+    sec.querySelector(".colecao-grid").append(a);
+  }
+  $("#grade").append(sec);
+}
+navegarColecoes();
+renderQR(); coletar(); tracarConstelacao();
 laco = requestAnimationFrame(quadro);
 </script>
 <script>
-for(const key of ['hq','acao','quadros','musica']){
- const grupo=PRODUTOS.filter(p=>p.linha===key),nome=LINHAS.find(x=>x[0]===key)[1];
- document.querySelector('#atalhos').insertAdjacentHTML('beforeend','<a href="#colecao-'+key+'">'+nome+' · '+grupo.length+'</a>');
- const sec=document.createElement('section');sec.id='colecao-'+key;
- sec.innerHTML='<h3>'+nome+'</h3><div></div>';
- for(const p of grupo){
- const a=document.createElement('a');a.href='#'+p.quadro;a.addEventListener('click',()=>{if(location.hash===a.hash)abrirPeca()});
- a.innerHTML='<img loading="lazy" alt="" src="mini/face-'+p.quadro+'.jpg"><strong></strong><small></small>';
- a.querySelector('strong').textContent=p.nome;a.querySelector('small').textContent=precoTexto(p)+(detalheFino.has(p.quadro)?' · Traço fino':'');
- sec.querySelector('div').append(a)
- }
- document.querySelector('#grade').append(sec)
-}
 document.querySelectorAll('[data-modelo]').forEach(a=>a.onclick=()=>{
  const campo=document.querySelector('#pedidoCustom textarea');
  if(!campo.value.trim()||campo.value===campo.dataset.sugestao){
