@@ -1102,7 +1102,7 @@ function waLink(msg) { return CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsa
 
 function renderLinks() {
   const items = [
-    ["WhatsApp", waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda."), "(61) 99860-8284", true],
+    ["WhatsApp", waLink(mensagemEncomenda()), "(61) 99860-8284", true],
     ["Instagram", CONFIG.instagram ? "https://instagram.com/" + CONFIG.instagram : "", CONFIG.instagram ? "@" + CONFIG.instagram : ""],
     ["TikTok", CONFIG.tiktok ? "https://www.tiktok.com/@" + CONFIG.tiktok : "", CONFIG.tiktok ? "@" + CONFIG.tiktok : ""],
     ["Loja na Shopee", CONFIG.shopee, "abrir"],
@@ -1113,8 +1113,12 @@ function renderLinks() {
       ? `<li><a class="${primary ? "primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${nome}<span class="tag${primary ? " wa-number" : ""}">${esc(tag)}</span></a></li>`
       : `<li><span class="off" aria-disabled="true">${nome}<span class="tag">em breve</span></span></li>`
   ).join("");
-  const wa = waLink("Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.");
-  document.querySelectorAll("#nav-wa,.falar-agora").forEach(a=>a.href=wa);
+  atualizarLinksWhatsApp();
+}
+/* Todos os botões gerais de WhatsApp levam a encomenda atual */
+function atualizarLinksWhatsApp() {
+  const wa = waLink(mensagemEncomenda());
+  if (wa) document.querySelectorAll("#nav-wa,.falar-agora,#links a.primary").forEach(a=>a.href=wa);
 }
 
 const precoTexto = p => p.preco ? `${p.aPartir ? "a partir de " : ""}R$ ${p.preco}` : (p.status === "Em breve" ? "em breve" : "sob consulta");
@@ -1135,12 +1139,16 @@ function lerOpcoes(el) {
   return f && c ? { fixacao: f.value, cor: c.value } : null;
 }
 const textoOpcoes = o => o ? ` — moldura e fundo ${o.cor === "Branca" ? "brancos" : "pretos"}; fixação: ${o.fixacao}` : "";
+const linkPeca = p => p.quadro ? CONFIG.catalogo + "p/" + p.quadro + ".html" : "";
+const linhaPeca = (p, o) => `${p.nome} (${p.id})${textoOpcoes(o)} · ${precoTexto(p)}`;
+const comLink = (texto, p) => texto + (linkPeca(p) ? "\n" + linkPeca(p) : "");
+const mensagemPeca = (p, o) => comLink(`Olá, RAZAN! Tenho interesse em: ${linhaPeca(p, o)}`, p);
 function compra(p) {
   const emBreve = p.status === "Em breve";
   const price = p.preco
     ? `<span class="price"><small>${p.aPartir ? "a partir de" : "venda direta"}</small>R$ ${p.preco}</span>`
     : `<span class="price"><small>valor</small>${emBreve ? "em breve" : "sob consulta"}</span>`;
-  const msg = emBreve ? `Olá, RAZAN! Quero ser avisado quando o ${p.nome} (${p.id}) estiver disponível.` : `Olá, RAZAN! Tenho interesse em: ${p.nome} (${p.id}).`;
+  const msg = emBreve ? `Olá, RAZAN! Quero ser avisado quando o ${p.nome} (${p.id}) estiver disponível.` : mensagemPeca(p, temOpcoes(p) ? { fixacao: OPCOES.fixacao[0], cor: OPCOES.cor[0] } : null);
   const url = waLink(msg);
   const label = emBreve ? "Avise-me" : p.preco ? "Pedir no WhatsApp" : "Pedir orçamento";
   const ask = url
@@ -1186,7 +1194,7 @@ document.addEventListener("click", async e => {
   const btn = e.target.closest("[data-share]");
   if (!btn) return;
   const p = PRODUTOS.find(p => p.quadro === btn.dataset.share);
-  const url = CONFIG.catalogo + "p/" + p.quadro + ".html";
+  const url = linkPeca(p);
   if (navigator.share) {
     try { await navigator.share({title:p.nome + " · RAZAN Studio", url}); return; }
     catch (err) { if (err.name === "AbortError") return; }
@@ -1736,6 +1744,7 @@ function atualizarEncomenda(pulo) {
   if (b) { b.textContent = n; b.hidden = !n; }
   bt.setAttribute("aria-label", n ? `Encomenda, ${n} ${n > 1 ? "peças" : "peça"}. Revisar encomenda` : "Encomenda vazia. Consultar pelo WhatsApp");
   try { localStorage.setItem("razan-encomenda", JSON.stringify(encomenda)); } catch (e) {}
+  atualizarLinksWhatsApp();
   if (pulo && b && podeAnimar()) b.animate([{ transform: `scale(${n === 1 ? 0 : 1})` }, { transform: "scale(1.35)", offset: .45 }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" });
 }
 function adicionar(p, origem, opcoes) {
@@ -1772,8 +1781,13 @@ function subtotalQuadros(){return "R$ "+(encomenda.reduce((sum,item)=>sum+PRODUT
 function linhasPedido() {
   return encomenda.map(({id, opcoes}) => {
     const p = PRODUTOS.find(x => x.id === id);
-    return p.nome + " (" + id + ")" + textoOpcoes(opcoes) + " · " + precoTexto(p);
+    return linhaPeca(p, opcoes);
   });
+}
+function mensagemEncomenda() {
+  if (!encomenda.length) return "Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.";
+  const linhas = linhasPedido().map((linha, i) => comLink("• " + linha, PRODUTOS.find(p => p.id === encomenda[i].id)));
+  return `Olá, RAZAN! Quero encomendar:\n${linhas.join("\n")}\nSubtotal ${subtotalQuadros()} (frete à parte)`;
 }
 function revisarPedido() {
   const lista = $("#itens"), n = encomenda.length;
@@ -1803,9 +1817,7 @@ $("#encomenda").addEventListener("click", () => {
 });
 $("#enviar").onclick = abrirWhatsApp;
 function abrirWhatsApp() {
-  const nomes = linhasPedido().map(linha => "• " + linha);
-  const msg = nomes.length ? `Olá, RAZAN! Quero encomendar:\n${nomes.join("\n")}\nSubtotal ${subtotalQuadros()} (frete à parte)` : "Olá, RAZAN! Vim pelo site e quero fazer uma encomenda.";
-  const url = waLink(msg);
+  const url = waLink(mensagemEncomenda());
   if (url) window.open(url, "_blank", "noopener");
 }
 atualizarEncomenda(false);
@@ -1850,7 +1862,7 @@ document.addEventListener("click", e => {
     pararAuto(); return;
   }
   const pedir = e.target.closest("[data-pedir]");
-  if (pedir) { const p = PRODUTOS.find(x => x.id === pedir.dataset.pedir); const o = lerOpcoes(pedir); if (p && o) pedir.href = waLink(`Olá, RAZAN! Tenho interesse em: ${p.nome} (${p.id})${textoOpcoes(o)} · ${precoTexto(p)}.`); return; }
+  if (pedir) { const p = PRODUTOS.find(x => x.id === pedir.dataset.pedir); if (p && p.status !== "Em breve") pedir.href = waLink(mensagemPeca(p, lerOpcoes(pedir))); return; }
   const m = e.target.closest("[data-msg]");
   if (m) copiar(m.dataset.msg, m, "Pedido copiado");
 });
