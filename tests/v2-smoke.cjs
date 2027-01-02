@@ -33,6 +33,17 @@ assert.equal(await page.locator('#razan-sites a').getAttribute('href'),'https://
 assert.ok(await page.locator('.wa-float').getAttribute('href'));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+width);
 assert.deepEqual(errors,[]);
+
+for(const name of ['hq','acao','quadros','catolica','musica']){
+ await page.goto('http://127.0.0.1:8765/#catalogo');
+ await page.locator('#busca-colecao').fill('');
+ const labels={hq:'HQ autoral',acao:'HQ de ação',quadros:'Terreiro e Axé',catolica:'Arte Católica',musica:'Música'};
+ await page.locator('#atalhos .pasta').filter({hasText:labels[name]}).click();
+ await page.locator('#grade .quadro-item:visible').first().waitFor();
+ const missing=await readyImages(page,'#grade img');
+ await page.screenshot({path:'qa/collection-'+name+'-'+width+'.png'});
+ assert.deepEqual(missing,[],'Collection '+name+' '+width);
+}
 await page.close();
 }
 const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/pay/');await p.locator('#amount').fill('20,00');await p.locator('#pay button[type=submit],#pay button.primary').click();await p.locator('#result').waitFor();assert.match(await p.locator('#status').innerText(),/não confirmado/);assert.ok((await p.locator('#code').inputValue()).startsWith('000201'));await p.screenshot({path:'qa/pix.png'});await p.close();
