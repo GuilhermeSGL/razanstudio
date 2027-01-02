@@ -59,6 +59,17 @@ jobs:
                 await page.locator('#backPayment').click();
                 assert.equal(await page.locator('#result').isVisible(),false);
                 assert.deepEqual(errors,[]);
+                assert.equal(await page.locator('#colecoes a.collection').count(),4);
+                assert.equal(await page.locator('#digital a.collection').count(),4);
+                for (const path of ['quadros.html','esculturas.html','presentes.html','personalizados.html','digital.html']) {
+                  const response=await page.request.get('http://127.0.0.1:8765/pay/'+path);
+                  assert.equal(response.status(),200);
+                }
+                await page.locator('[data-v="30"]').click();
+                await page.locator('#pay .primary').click();
+                assert.match(await page.locator('#reference').innerText(),/Registro: RP[A-F0-9]{24}/);
+                const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+                assert.match(download.suggestedFilename(),/^razan-pay-RP[A-F0-9]{24}\.csv$/);
                 await page.goto('http://127.0.0.1:8765/pay/vendedor.html');
                 await page.locator('#sellerId').fill('v01');
                 await page.locator('#sellerForm button').click();

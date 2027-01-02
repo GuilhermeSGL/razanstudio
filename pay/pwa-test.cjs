@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=n=>fs.readFileSync(__dirname+'/'+n,'utf8');
 const manifest=JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.display,'standalone');
-assert.match(read('index.html'),/manifest\.webmanifest/);assert.match(read('index.html'),/vendedor\.html/);
+assert.match(read('index.html'),/manifest\.webmanifest/);assert.doesNotMatch(read('index.html'),/href="\.\/vendedor\.html"/);
 const els=new Map(),paint=[],download=[];
 function el(id){if(!els.has(id))els.set(id,{value:'',hidden:true,textContent:'',events:{},addEventListener(k,f){this.events[k]=f},getContext(){return{fillStyle:'',fillRect(x,y,w,h){paint.push([this.fillStyle,x,y,w,h])}}},toDataURL(){return 'data:image/png;base64,AAAA'}});return els.get(id)}
 const ctx=vm.createContext({document:{getElementById:el,createElement:()=>({click(){download.push(this.download)}})},URL,console});
