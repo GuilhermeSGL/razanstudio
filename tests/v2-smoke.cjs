@@ -44,6 +44,20 @@ for(const name of ['hq','acao','quadros','catolica','musica']){
  await page.screenshot({path:'qa/collection-'+name+'-'+width+'.png'});
  assert.deepEqual(missing,[],'Collection '+name+' '+width);
 }
+const order=page.locator('#grade .quadro-item:visible .encomendar-quadro').first();
+await order.click();
+const dialog=page.locator('#pedido-quadro');
+await dialog.waitFor({state:'visible'});
+assert.ok(await dialog.locator('[data-op="fixacao"]').count());
+assert.ok(await dialog.locator('[data-op="cor"]').count());
+await page.screenshot({path:'qa/order-'+width+'.png'});
+await page.keyboard.press('Escape');
+await dialog.waitFor({state:'hidden'});
+await order.click();
+await dialog.locator('[data-add]').click();
+await dialog.waitFor({state:'hidden'});
+assert.match(await page.locator('#aviso').textContent(),/adicionado/i);
+await page.screenshot({path:'qa/order-added-'+width+'.png'});
 await page.close();
 }
 const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/pay/');await p.locator('#amount').fill('20,00');await p.locator('#pay button[type=submit],#pay button.primary').click();await p.locator('#result').waitFor();assert.match(await p.locator('#status').innerText(),/não confirmado/);assert.ok((await p.locator('#code').inputValue()).startsWith('000201'));await p.screenshot({path:'qa/pix.png'});await p.close();
