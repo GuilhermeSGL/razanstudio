@@ -466,7 +466,7 @@ button, a, select { min-height:44px; min-width:44px }
 #pedido-quadro .buy-acoes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #pedido-quadro .buy-acoes .btn{white-space:normal;text-align:center;min-height:44px}
 #pedido-quadro .opcoes{grid-template-columns:minmax(0,1fr)}
-#pedido-quadro .opcoes select{font-size:16px;min-height:42px}
+#pedido-quadro .opcoes select{font-size:16px;min-height:44px}
 #pedido-quadro .compartilhar-quadro{display:block;margin:14px auto 0;min-height:44px;background:none;color:var(--gold-hi);border:0;padding:8px 12px;font:600 .9rem var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #pedido-quadro :focus-visible,#grade button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 #grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -597,7 +597,7 @@ button, a, select { min-height:44px; min-width:44px }
         <h2 id="t-cat">Quadros em relevo</h2>
         <p class="lede">Quadros com moldura de 17,33 × 17,33 cm por R$ 44,90. Frete à parte. Abra uma coleção e escolha seu quadro.</p>
         </div>
-<div class="catalog-tools"><label for="busca-colecao">Encontrar coleção</label><input id="busca-colecao" type="search" placeholder="Ex.: música, HQ, arte católica" autocomplete="off"><p id="busca-status" role="status"></p></div><nav id="atalhos" aria-label="Coleções"></nav>
+<div class="catalog-tools"><label for="busca-colecao">Encontrar coleção</label><input id="busca-colecao" type="search" aria-controls="atalhos" aria-describedby="busca-status" placeholder="Ex.: música, HQ, arte católica" autocomplete="off"><p id="busca-status" role="status"></p></div><nav id="atalhos" aria-label="Coleções"></nav>
 <div id="grade" aria-label="Quadros da coleção" hidden></div>
 <div id="visualizador-colecao" hidden inert aria-hidden="true">
 <div class="sec-head"><a class="voltar-colecoes" id="voltar-colecao" href="#catalogo">← Voltar à coleção</a><h3>Veja a peça em 3D</h3>
