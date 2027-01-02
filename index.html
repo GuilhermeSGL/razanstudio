@@ -508,7 +508,9 @@ button, a, select { min-height:44px; min-width:44px }
 #nav-wa{display:inline-flex;min-width:44px;min-height:44px;padding:8px;gap:0} #nav-wa .wa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} #nav-wa::before{width:22px;height:22px;flex-basis:22px} .sites-card{display:block;padding:clamp(20px,5vw,48px);color:inherit;text-decoration:none} .sites-card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px} .sites-card .btn{margin-top:16px} .falar-agora{min-width:44px;min-height:44px;justify-content:center}
 
 .catalog-tools{max-width:540px;margin:0 0 20px}.catalog-tools label{display:block;margin-bottom:8px;color:var(--gold-hi)}.catalog-tools input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:10px 14px;color:inherit;background:#14141d;border:1px solid var(--line);border-radius:8px}.catalog-tools input:focus-visible{outline:2px solid var(--gold-hi)}#busca-status{font-size:.85rem;color:var(--silver)}#atalhos .pasta[hidden]{display:none} @media(max-width:480px){#grade .quadro-item .encomendar-quadro{min-height:44px}.sites-card .btn{white-space:normal;max-width:100%}.catalog-tools{max-width:100%}}
-</style><header class="top" id="top">
+
+.skip-link{position:fixed;top:8px;left:8px;z-index:9999;transform:translateY(-200%);padding:12px;background:#14141d;color:var(--gold-hi);border:2px solid var(--gold-hi);border-radius:6px}.skip-link:focus{transform:none} .wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;display:grid;place-items:center;background:#14141d;border:1px solid var(--gold-hi);border-radius:50%;color:#8ce9ac;box-shadow:0 4px 18px #0008}.wa-float svg{width:25px;height:25px}.wa-float:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}body:has(dialog[open]) .wa-float{visibility:hidden} @media(max-width:480px){body{padding-bottom:72px}} 
+</style><a class="skip-link" href="#conteudo">Ir para o conteúdo</a><header class="top" id="top">
   <div class="shell">
     <a class="mark" href="#inicio" aria-label="RAZAN Studio, início">
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L24 22 L2 22 Z" fill="none" stroke="#c9a227" stroke-width="1.6"/><circle cx="13" cy="16" r="2.2" fill="#e4c766"/></svg>
@@ -519,7 +521,7 @@ button, a, select { min-height:44px; min-width:44px }
       <a href="#projetos">Projetos</a><a href="#catalogo">Catálogo</a>
       <a href="#lancamentos">Em breve</a>
       <a href="#orcamento">Sob medida</a>
-      <a href="#contato">Contato</a></div>
+      <a href="#contato">Contato</a><a href="#razan-sites">Razan Sites</a></div>
       <button class="cart" id="encomenda" aria-haspopup="dialog" type="button" aria-label="Encomenda vazia">Encomenda</button>
       <a class="btn small ghost" id="nav-wa" href="#contato" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><span class="wa-label">WhatsApp</span></a>
     </nav>
@@ -533,7 +535,7 @@ button, a, select { min-height:44px; min-width:44px }
 </dialog>
 <dialog id="pedido-quadro" aria-labelledby="pedido-quadro-titulo"><div class="pedido-topo"><h2 id="pedido-quadro-titulo">Encomendar quadro</h2><button type="button" class="pedido-fechar" aria-label="Fechar encomenda">×</button></div><div id="pedido-quadro-opcoes"></div></dialog>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
   <section class="hero" id="inicio" aria-labelledby="t-hero">
     <div class="glow"></div>
@@ -552,7 +554,7 @@ button, a, select { min-height:44px; min-width:44px }
         </a>
         <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 44,90 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span class="sr-only">Chamar no WhatsApp</span></a></span>
       </div>
-      <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
+      <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" fetchpriority="high" decoding="async" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
         <svg class="emblem" id="emblem" viewBox="0 0 240 240" role="img" aria-label="Emblema da RAZAN: triângulo dourado com espiral, montado em camadas">
           <defs>
@@ -582,8 +584,8 @@ button, a, select { min-height:44px; min-width:44px }
   </section>
 
   <section class="sec" id="projetos"><div class="shell"><p class="rotulo">Portfólio · RAZAN Studio</p><h2>Projetos em destaque</h2><p class="lede">Conheça alguns trabalhos do estúdio. Você pode pedir uma adaptação ou propor um projeto completamente diferente.</p><div class="sacra">
-<a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
-<a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
+<a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" loading="lazy" decoding="async" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
+<a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" loading="lazy" decoding="async" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
 <h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Conheça os quadros nas respectivas coleções.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
   
 <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
@@ -688,7 +690,7 @@ button, a, select { min-height:44px; min-width:44px }
     <p class="outros">Outros serviços: <a href="https://guilhermesgl.github.io/sites/" target="_blank" rel="noopener">criação de sites ↗</a></p>
   </div>
 </footer>
-<div class="sr-only" id="aviso" aria-live="polite"></div>
+<a class="wa-float" href="#contato" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21l1.5-5A9 9 0 1 1 8 20z"/><path d="M8 7c-3 3 4 10 7 8l2-2-3-2-1 1c-2-1-3-2-3-4L8 7z"/></svg></a><div class="sr-only" id="aviso" aria-live="polite"></div>
 
 
 <script>
@@ -1145,7 +1147,7 @@ function renderLinks() {
 /* Todos os botões gerais de WhatsApp levam a encomenda atual */
 function atualizarLinksWhatsApp() {
   const wa = waLink(mensagemEncomenda());
-  if (wa) document.querySelectorAll("#nav-wa,.falar-agora,#links a.primary").forEach(a=>a.href=wa);
+  if (wa) document.querySelectorAll("#nav-wa,.falar-agora,.wa-float,#links a.primary").forEach(a=>a.href=wa);
 }
 
 const precoTexto = p => p.preco ? `${p.aPartir ? "a partir de " : ""}R$ ${p.preco}` : (p.status === "Em breve" ? "em breve" : "sob consulta");
