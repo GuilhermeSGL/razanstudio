@@ -47,7 +47,7 @@ jobs:
                 await page.locator('#openWaiting').click();
                 assert.equal(await page.locator('#waitingScreen').isVisible(),true);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'waiting overflow');
-                assert.equal(await page.locator('#waitingScreen').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+                assert.ok(await page.locator('#waitingScreen').evaluate(e=>{const children=[...e.children].filter(x=>x.getBoundingClientRect().height>0);return children.length>=4 && children.every((x,i)=>i===0||x.getBoundingClientRect().top>=children[i-1].getBoundingClientRect().bottom-2)}),'waiting children must stack vertically');
                 assert.equal(await page.locator('#qrWrap').isVisible(),false);
                 assert.match(await page.locator('#waitingScreen').innerText(),/conferência do recebimento é manual/);
                 assert.match(await page.locator('#waitingAmount').innerText(),/20,00/);
