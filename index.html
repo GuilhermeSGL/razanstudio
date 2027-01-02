@@ -504,6 +504,8 @@ button, a, select { min-height:44px; min-width:44px }
   #menu,.top .cart{padding-inline:7px;font-size:.82rem}
 }
 
+
+#nav-wa{display:inline-flex;min-width:44px;min-height:44px;padding:8px;gap:0} #nav-wa .wa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} #nav-wa::before{width:22px;height:22px;flex-basis:22px} .sites-card{display:block;padding:clamp(20px,5vw,48px);color:inherit;text-decoration:none} .sites-card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px} .sites-card .btn{margin-top:16px} .falar-agora{min-width:44px;min-height:44px;justify-content:center}
 </style><header class="top" id="top">
   <div class="shell">
     <a class="mark" href="#inicio" aria-label="RAZAN Studio, início">
@@ -536,17 +538,17 @@ button, a, select { min-height:44px; min-width:44px }
     <div class="shell">
       <div class="hero-copy rv-hero">
         <p class="selo">IMPRESSÃO 3D AUTORAL · BRASÍLIA</p>
-        <h1 id="t-hero">Sua ideia em 3D,<br><em>sob medida.</em></h1>
-        <p class="sub">De um presente com nome a uma peça que precisa encaixar no lugar certo. Criamos, modelamos e imprimimos em 3D a partir da sua ideia, foto ou desenho.</p>
+        <h1 id="t-hero">RAZAN <em>Studio.</em></h1>
+        <p class="sub">Arte, tecnologia e impressão 3D autoral. Conheça nossos projetos, coleções e criações.</p>
         <div class="actions">
-          <a class="btn" href="#orcamento">Personalizar minha peça</a>
-          <a class="btn ghost" id="hero-wa" href="#projetos">Ver projetos</a>
+          <a class="btn" href="#projetos">Conhecer nossos projetos</a>
+          <a class="btn ghost" id="hero-wa" href="#catalogo">Explorar catálogo</a>
         </div>
         <a class="dia painel" id="dia" href="#chips" hidden>
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 44,90 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span>
+        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 44,90 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span class="sr-only">Chamar no WhatsApp</span></a></span>
       </div>
       <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -581,9 +583,7 @@ button, a, select { min-height:44px; min-width:44px }
 <a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
 <a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
 <h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Conheça os quadros nas respectivas coleções.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
-  <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
-<p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
-<div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
+  
 <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
     <div class="shell">
       <div class="sec-head rv">
@@ -615,6 +615,9 @@ button, a, select { min-height:44px; min-width:44px }
     </div>
   </section>
 
+  <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
+<p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
+<div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
   <section class="sec atelier" id="oficina" aria-labelledby="t-of">
     <div class="shell">
       <div class="copy rv">
@@ -647,7 +650,7 @@ button, a, select { min-height:44px; min-width:44px }
         <li class="painel rv"><span class="no"></span><strong>Conversa</strong><span>Você escolhe a peça, o tamanho e as cores pelo WhatsApp.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Prévia</strong><span>Peças personalizadas recebem uma imagem para aprovação antes de imprimir.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Sinal de 50%</strong><span>Via Pix. O restante na entrega ou no envio.</span></li>
-        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span></li>
+        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span class="sr-only">Chamar no WhatsApp</span></a></span></li>
       </ol>
     </div>
   </section>
@@ -672,6 +675,7 @@ button, a, select { min-height:44px; min-width:44px }
       </aside>
     </div>
   </section>
+<section class="sec" id="razan-sites" aria-labelledby="t-sites"><div class="shell"><a class="painel sites-card" href="https://guilhermesgl.github.io/sites/" target="_blank" rel="noopener noreferrer"><p class="rotulo">Conheça também</p><h2 id="t-sites">Razan Sites</h2><p class="lede">Sites profissionais e experiências digitais para valorizar sua empresa.</p><span class="btn ghost">Conhecer o Razan Sites ↗</span></a></div></section>
 </main>
 
 <footer>
@@ -1123,7 +1127,7 @@ function waLink(msg) { return CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsa
 
 function renderLinks() {
   const items = [
-    ["WhatsApp", waLink(mensagemEncomenda()), "(61) 99860-8284", true],
+    ["WhatsApp", waLink(mensagemEncomenda()), "Enviar mensagem", true],
     ["Instagram", CONFIG.instagram ? "https://instagram.com/" + CONFIG.instagram : "", CONFIG.instagram ? "@" + CONFIG.instagram : ""],
     ["TikTok", CONFIG.tiktok ? "https://www.tiktok.com/@" + CONFIG.tiktok : "", CONFIG.tiktok ? "@" + CONFIG.tiktok : ""],
     ["Loja na Shopee", CONFIG.shopee, "abrir"],
