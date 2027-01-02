@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node pay/test.cjs && node pay/pwa-test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -58,6 +59,12 @@ jobs:
                 await page.locator('#backPayment').click();
                 assert.equal(await page.locator('#result').isVisible(),false);
                 assert.deepEqual(errors,[]);
+                await page.goto('http://127.0.0.1:8765/pay/vendedor.html');
+                await page.locator('#sellerId').fill('v01');
+                await page.locator('#sellerForm button').click();
+                assert.equal(await page.locator('#sellerLink').inputValue(),'https://guilhermesgl.github.io/razanstudio/pay/?v=V01');
+                assert.ok(await page.locator('#sellerQR').evaluate(c=>c.width>100));
+                await page.screenshot({path:'qa-output/'+name+'-seller.png',fullPage:true});
                 await page.close();
               }
             } finally {await browser.close()}
