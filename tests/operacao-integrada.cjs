@@ -47,6 +47,9 @@ async function stopServer(){if(!server||server.exitCode!==null)return;const done
       await pay.locator('#openWaiting').click();
       assert.match(await pay.locator('#waitingScreen').innerText(),/conferência do recebimento é manual/);
       assert.equal(await pay.locator('.confirmed').count(),0);
+      assert.ok(await pay.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'waiting overflow '+width);
+      assert.equal(await pay.locator('#waitingScreen').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+      await pay.screenshot({path:'qa-integrated/waiting-'+width+'.png',fullPage:true,animations:'disabled'});
       await pay.locator('#returnQR').click();
       assert.equal(await pay.locator('#code').inputValue(),old);
       await pay.screenshot({path:'qa-integrated/pay-'+width+'.png',fullPage:true,animations:'disabled'});
