@@ -1,0 +1,89 @@
+name: Razan Pay browser QA
+on:
+  push:
+    branches: [feat/razan-pay-qr-vendedores]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node pay/test.cjs && node pay/pwa-test.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p qa-output
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){
+                const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.goto('http://127.0.0.1:8765/pay/',{waitUntil:'networkidle'});
+                await page.screenshot({path:'qa-output/'+name+'-checkout.png',fullPage:true});
+                await page.locator('[data-v="20"]').click();
+                assert.match(await page.locator('#summaryAmount').innerText(),/20,00/);
+                await page.locator('#pay .primary').click();
+                await page.locator('#result').waitFor({state:'visible'});
+                assert.match(await page.locator('#displayAmount').innerText(),/20,00/);
+                assert.match(await page.locator('#status').innerText(),/não confirmado/);
+                assert.match(await page.locator('#code').inputValue(),/540520\.00/);
+                assert.equal(await page.locator('#qrWrap').isVisible(),true);
+                assert.ok(await page.locator('#paymentQR').evaluate(c=>c.width>100));
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+                await page.screenshot({path:'qa-output/'+name+'-pix.png',fullPage:true});
+                const originalCode=await page.locator('#code').inputValue();
+                await page.locator('#openWaiting').click();
+                assert.equal(await page.locator('#waitingScreen').isVisible(),true);
+                assert.equal(await page.locator('#qrWrap').isVisible(),false);
+                assert.match(await page.locator('#waitingScreen').innerText(),/conferência do recebimento é manual/);
+                assert.match(await page.locator('#waitingAmount').innerText(),/20,00/);
+                assert.equal(await page.locator('.confirmed').count(),0);
+                await page.screenshot({path:'qa-output/'+name+'-waiting.png',fullPage:true,animations:'disabled'});
+                await page.locator('#returnQR').click();
+                assert.equal(await page.locator('#waitingScreen').isVisible(),false);
+                assert.equal(await page.locator('#qrWrap').isVisible(),true);
+                assert.equal(await page.locator('#code').inputValue(),originalCode);
+                await page.locator('#openWaiting').click();
+                await page.locator('#backPayment').click();
+                assert.equal(await page.locator('#result').isVisible(),false);
+                assert.deepEqual(errors,[]);
+                assert.equal(await page.locator('#colecoes a.collection').count(),4);
+                assert.equal(await page.locator('#digital a.collection').count(),4);
+                for (const path of ['quadros.html','esculturas.html','presentes.html','personalizados.html','digital.html']) {
+                  const response=await page.request.get('http://127.0.0.1:8765/pay/'+path);
+                  assert.equal(response.status(),200);
+                }
+                await page.locator('[data-v="30"]').click();
+                await page.locator('#pay .primary').click();
+                assert.match(await page.locator('#reference').innerText(),/Registro: RP[A-F0-9]{24}/);
+                const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+                assert.match(download.suggestedFilename(),/^razan-pay-RP[A-F0-9]{24}\.csv$/);
+                await page.goto('http://127.0.0.1:8765/pay/vendedor.html');
+                await page.locator('#sellerId').fill('v01');
+                await page.locator('#sellerForm button').click();
+                assert.equal(await page.locator('#sellerLink').inputValue(),'https://guilhermesgl.github.io/razanstudio/pay/?v=V01');
+                assert.ok(await page.locator('#sellerQR').evaluate(c=>c.width>100));
+                await page.screenshot({path:'qa-output/'+name+'-seller.png',fullPage:true});
+                await page.close();
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: razan-pay-browser-evidence
+          path: qa-output/
+          retention-days: 3
