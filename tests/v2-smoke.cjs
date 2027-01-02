@@ -58,6 +58,9 @@ await dialog.locator('[data-add]').click();
 await dialog.waitFor({state:'hidden'});
 assert.match(await page.locator('#aviso').textContent(),/adicionado/i);
 await page.screenshot({path:'qa/order-added-'+width+'.png'});
+assert.deepEqual(errors,[],'Runtime errors after order '+width);
+const unnamed=await page.evaluate(()=>[...document.querySelectorAll('button,a[href]')].filter(e=>e.getClientRects().length&&!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.querySelector('img[alt]:not([alt=""])')&&!e.getAttribute('title')).map(e=>e.outerHTML.slice(0,200)));
+assert.deepEqual(unnamed,[],'Unnamed visible controls '+width);
 await page.close();
 }
 const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/pay/');await p.locator('#amount').fill('20,00');await p.locator('#pay button[type=submit],#pay button.primary').click();await p.locator('#result').waitFor();assert.match(await p.locator('#status').innerText(),/não confirmado/);assert.ok((await p.locator('#code').inputValue()).startsWith('000201'));await p.screenshot({path:'qa/pix.png'});await p.close();
