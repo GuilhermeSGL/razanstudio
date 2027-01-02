@@ -466,7 +466,7 @@ button, a, select { min-height:44px; min-width:44px }
 #pedido-quadro .buy-acoes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #pedido-quadro .buy-acoes .btn{white-space:normal;text-align:center;min-height:44px}
 #pedido-quadro .opcoes{grid-template-columns:minmax(0,1fr)}
-#pedido-quadro .opcoes select{font-size:16px;min-height:42px}
+#pedido-quadro .opcoes select{font-size:16px;min-height:44px}
 #pedido-quadro .compartilhar-quadro{display:block;margin:14px auto 0;min-height:44px;background:none;color:var(--gold-hi);border:0;padding:8px 12px;font:600 .9rem var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #pedido-quadro :focus-visible,#grade button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 #grade section{padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -504,7 +504,15 @@ button, a, select { min-height:44px; min-width:44px }
   #menu,.top .cart{padding-inline:7px;font-size:.82rem}
 }
 
-</style><header class="top" id="top">
+
+#nav-wa{display:inline-flex;min-width:44px;min-height:44px;padding:8px;gap:0} #nav-wa .wa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} #nav-wa::before{width:22px;height:22px;flex-basis:22px} .sites-card{display:block;padding:clamp(20px,5vw,48px);color:inherit;text-decoration:none} .sites-card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px} .sites-card .btn{margin-top:16px} .falar-agora{min-width:44px;min-height:44px;justify-content:center}
+
+.catalog-tools{max-width:540px;margin:0 0 20px}.catalog-tools label{display:block;margin-bottom:8px;color:var(--gold-hi)}.catalog-tools input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:10px 14px;color:inherit;background:#14141d;border:1px solid var(--line);border-radius:8px}.catalog-tools input:focus-visible{outline:2px solid var(--gold-hi)}#busca-status{font-size:.85rem;color:var(--silver)}#atalhos .pasta[hidden]{display:none} @media(max-width:480px){#grade .quadro-item .encomendar-quadro{min-height:44px}.sites-card .btn{white-space:normal;max-width:100%}.catalog-tools{max-width:100%}}
+
+.skip-link{position:fixed;top:8px;left:8px;z-index:9999;transform:translateY(-200%);padding:12px;background:#14141d;color:var(--gold-hi);border:2px solid var(--gold-hi);border-radius:6px}.skip-link:focus{transform:none} .wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;display:grid;place-items:center;background:#14141d;border:1px solid var(--gold-hi);border-radius:50%;color:#8ce9ac;box-shadow:0 4px 18px #0008}.wa-float svg{width:25px;height:25px}.wa-float:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}body:has(dialog[open]) .wa-float{visibility:hidden} @media(max-width:480px){body{padding-bottom:72px}} 
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #e5c78a;outline-offset:4px}
+@media (forced-colors:active){:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid Highlight}}
+</style><a class="skip-link" href="#conteudo">Ir para o conteúdo</a><header class="top" id="top">
   <div class="shell">
     <a class="mark" href="#inicio" aria-label="RAZAN Studio, início">
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L24 22 L2 22 Z" fill="none" stroke="#c9a227" stroke-width="1.6"/><circle cx="13" cy="16" r="2.2" fill="#e4c766"/></svg>
@@ -515,7 +523,7 @@ button, a, select { min-height:44px; min-width:44px }
       <a href="#projetos">Projetos</a><a href="#catalogo">Catálogo</a>
       <a href="#lancamentos">Em breve</a>
       <a href="#orcamento">Sob medida</a>
-      <a href="#contato">Contato</a></div>
+      <a href="#contato">Contato</a><a href="#razan-sites">Razan Sites</a></div>
       <button class="cart" id="encomenda" aria-haspopup="dialog" type="button" aria-label="Encomenda vazia">Encomenda</button>
       <a class="btn small ghost" id="nav-wa" href="#contato" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><span class="wa-label">WhatsApp</span></a>
     </nav>
@@ -529,26 +537,26 @@ button, a, select { min-height:44px; min-width:44px }
 </dialog>
 <dialog id="pedido-quadro" aria-labelledby="pedido-quadro-titulo"><div class="pedido-topo"><h2 id="pedido-quadro-titulo">Encomendar quadro</h2><button type="button" class="pedido-fechar" aria-label="Fechar encomenda">×</button></div><div id="pedido-quadro-opcoes"></div></dialog>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
   <section class="hero" id="inicio" aria-labelledby="t-hero">
     <div class="glow"></div>
     <div class="shell">
       <div class="hero-copy rv-hero">
         <p class="selo">IMPRESSÃO 3D AUTORAL · BRASÍLIA</p>
-        <h1 id="t-hero">Sua ideia em 3D,<br><em>sob medida.</em></h1>
-        <p class="sub">De um presente com nome a uma peça que precisa encaixar no lugar certo. Criamos, modelamos e imprimimos em 3D a partir da sua ideia, foto ou desenho.</p>
+        <h1 id="t-hero">RAZAN <em>Studio.</em></h1>
+        <p class="sub">Arte, tecnologia e impressão 3D autoral. Conheça nossos projetos, coleções e criações.</p>
         <div class="actions">
-          <a class="btn" href="#orcamento">Personalizar minha peça</a>
-          <a class="btn ghost" id="hero-wa" href="#projetos">Ver projetos</a>
+          <a class="btn" href="#projetos">Conhecer nossos projetos</a>
+          <a class="btn ghost" id="hero-wa" href="#catalogo">Explorar catálogo</a>
         </div>
         <a class="dia painel" id="dia" href="#chips" hidden>
           <canvas id="dia-3d" width="224" height="224" aria-hidden="true"></canvas>
           <div><span class="rot">Peça do dia</span><strong id="dia-nome"></strong><span class="val" id="dia-val"></span><br><span class="ir">Ver na vitrine →</span></div>
         </a>
-        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 44,90 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span>
+        <span class="note"><a href="#catalogo" style="color:var(--gold-hi)">Quadros com moldura · R$ 44,90 ↗</a><br>Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span class="sr-only">Chamar no WhatsApp</span></a></span>
       </div>
-      <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
+      <div class="emblem-wrap" ><a class="cover" href="#iansa"><img src="img/parede-iansa.jpg" fetchpriority="high" decoding="async" alt="Quadro Iansã em preto e branco sobre parede de textura mineral"><span>Iansã · Simulação em ambiente <b>↗</b></span></a>
         <div class="orbitas" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
         <svg class="emblem" id="emblem" viewBox="0 0 240 240" role="img" aria-label="Emblema da RAZAN: triângulo dourado com espiral, montado em camadas">
           <defs>
@@ -578,12 +586,10 @@ button, a, select { min-height:44px; min-width:44px }
   </section>
 
   <section class="sec" id="projetos"><div class="shell"><p class="rotulo">Portfólio · RAZAN Studio</p><h2>Projetos em destaque</h2><p class="lede">Conheça alguns trabalhos do estúdio. Você pode pedir uma adaptação ou propor um projeto completamente diferente.</p><div class="sacra">
-<a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
-<a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
+<a class="case" href="#orcamento" data-modelo="Jesus Cristo em relevo"><img src="img/jesus-cristo-destaque.webp" loading="lazy" decoding="async" width="1200" height="900" style="height:auto" alt="Rosto de Jesus Cristo com coroa de espinhos em alto-relevo"><small>Alto-relevo · Prévia digital</small><h3>Jesus Cristo</h3><p>O rosto, a coroa e os fios de cabelo se destacam em diferentes alturas na placa.</p><strong>R$ 80,00 · Personalizar ↗</strong></a>
+<a class="case" href="#orcamento" data-modelo="Nossa Senhora Aparecida"><img src="img/nossa-senhora.png" loading="lazy" decoding="async" alt="Imagem de Nossa Senhora Aparecida com coroa e manto ornamentado"><small>Escultura · Imagem de referência</small><h3>Nossa Senhora Aparecida</h3><p>Uma imagem de devoção com manto ornamentado. Converse com a gente sobre o tamanho e o acabamento para o seu espaço.</p><strong>R$ 49,90 · Personalizar ↗</strong></a></div>
 <h3 class="quadros">Quadros em relevo</h3><p class="lede">Simulações em ambiente. Conheça os quadros nas respectivas coleções.</p><div class="cases"><a class="case" href="#seu-ze-pilintra"><img loading="lazy" src="img/parede-seu-ze-pilintra.jpg" alt="Seu Zé Pilintra na parede"><small>Terreiro e Axé</small><h3>Seu Zé Pilintra</h3><p>O terno branco se destaca sobre os Arcos da Lapa. O traço inspirado na xilogravura ganha volume no relevo.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#hq-zefiro"><img loading="lazy" src="img/parede-hq-zefiro.jpg" alt="Zéfiro na parede"><small>HQ autoral</small><h3>Zéfiro</h3><p>O vento atravessa as bordas dos quadrinhos. Linhas diagonais dão movimento à corrida de Zéfiro.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a><a class="case" href="#iemanja"><img loading="lazy" src="img/parede-iemanja.jpg" alt="Iemanjá na parede"><small>Terreiro e Axé</small><h3>Iemanjá</h3><p>A lua ilumina a silhueta de Iemanjá. As linhas das ondas alternam preto e branco para criar profundidade.</p><strong>R$ 44,90 · Ver coleção ↗</strong></a></div><a class="btn ghost" href="#catalogo">Ver catálogo completo ↓</a></div></section>
-  <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
-<p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
-<div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
+  
 <section class="sec vitrine" id="catalogo" aria-labelledby="t-cat">
     <div class="shell">
       <div class="sec-head rv">
@@ -591,7 +597,7 @@ button, a, select { min-height:44px; min-width:44px }
         <h2 id="t-cat">Quadros em relevo</h2>
         <p class="lede">Quadros com moldura de 17,33 × 17,33 cm por R$ 44,90. Frete à parte. Abra uma coleção e escolha seu quadro.</p>
         </div>
-<nav id="atalhos" aria-label="Coleções"></nav>
+<div class="catalog-tools"><label for="busca-colecao">Encontrar coleção</label><input id="busca-colecao" type="search" aria-controls="atalhos" aria-describedby="busca-status" placeholder="Ex.: música, HQ, arte católica" autocomplete="off"><p id="busca-status" role="status"></p></div><nav id="atalhos" aria-label="Coleções"></nav>
 <div id="grade" aria-label="Quadros da coleção" hidden></div>
 <div id="visualizador-colecao" hidden inert aria-hidden="true">
 <div class="sec-head"><a class="voltar-colecoes" id="voltar-colecao" href="#catalogo">← Voltar à coleção</a><h3>Veja a peça em 3D</h3>
@@ -615,6 +621,9 @@ button, a, select { min-height:44px; min-width:44px }
     </div>
   </section>
 
+  <section class="sec" id="lancamentos"><div class="shell"><p class="rotulo">Em desenvolvimento · Prévia digital</p><h2>Próximos lançamentos</h2>
+<p class="lede">Estojos para transporte e organização. Ainda não disponíveis para compra.</p>
+<div class="cases"><article class="case"><img loading="lazy" src="img/mk-pec-005-v02.jpg" alt="Charutos e cigarrilhas em preto com tampa dourada"><small>Em breve</small><h3>Charutos e cigarrilhas</h3><p>Estojo rígido com tampa deslizante para três ou quatro unidades de até 15 mm de diâmetro e 105 mm de comprimento.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-006-v02.jpg" alt="Porta-cigarros em preto com tampa dourada"><small>Em breve</small><h3>Porta-cigarros</h3><p>Espaço para dez cigarros, em versões de 65 ou 100 mm. O painel frontal pode receber um símbolo personalizado.</p></article><article class="case"><img loading="lazy" src="img/mk-pec-007-v02.jpg" alt="Estojo de bolso em preto com tampa dourada"><small>Em breve</small><h3>Estojo de bolso</h3><p>Modelo compacto com três compartimentos individuais para cigarros de até 85 mm.</p></article></div></div></section>
   <section class="sec atelier" id="oficina" aria-labelledby="t-of">
     <div class="shell">
       <div class="copy rv">
@@ -646,8 +655,8 @@ button, a, select { min-height:44px; min-width:44px }
       <ol class="passos" id="passos">
         <li class="painel rv"><span class="no"></span><strong>Conversa</strong><span>Você escolhe a peça, o tamanho e as cores pelo WhatsApp.</span></li>
         <li class="painel rv"><span class="no"></span><strong>Prévia</strong><span>Peças personalizadas recebem uma imagem para aprovação antes de imprimir.</span></li>
-        <li class="painel rv"><span class="no"></span><strong>Sinal de 50%</strong><span>Via Pix. O restante na entrega ou no envio.</span></li>
-        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span>Chamar no WhatsApp · <span style="white-space:nowrap">(61) 99860-8284</span></span></a></span></li>
+        <li class="painel rv"><span class="no"></span><strong>Sinal de 50%</strong><span>Via Pix. O restante na entrega ou no envio. Após combinar o valor, <a href="./pay/" target="_blank" rel="noopener noreferrer">acesse o Razan Pay ↗</a>. O Pix gerado não confirma o recebimento.</span></li>
+        <li class="painel rv"><span class="no"></span><strong>Produção e envio</strong><span>Impressão, acabamento e embalagem. Retirada em Brasília ou envio para todo o Brasil.<br><a class="falar-agora" href="#contato" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;color:#8ce9ac;font-weight:600"><span class="sr-only">Chamar no WhatsApp</span></a></span></li>
       </ol>
     </div>
   </section>
@@ -672,6 +681,7 @@ button, a, select { min-height:44px; min-width:44px }
       </aside>
     </div>
   </section>
+<section class="sec" id="razan-sites" aria-labelledby="t-sites"><div class="shell"><a class="painel sites-card" href="https://guilhermesgl.github.io/sites/" target="_blank" rel="noopener noreferrer"><p class="rotulo">Conheça também</p><h2 id="t-sites">Razan Sites</h2><p class="lede">Sites profissionais e experiências digitais para valorizar sua empresa.</p><span class="btn ghost">Conhecer o Razan Sites ↗</span></a></div></section>
 </main>
 
 <footer>
@@ -682,7 +692,7 @@ button, a, select { min-height:44px; min-width:44px }
     <p class="outros">Outros serviços: <a href="https://guilhermesgl.github.io/sites/" target="_blank" rel="noopener">criação de sites ↗</a></p>
   </div>
 </footer>
-<div class="sr-only" id="aviso" aria-live="polite"></div>
+<a class="wa-float" href="#contato" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21l1.5-5A9 9 0 1 1 8 20z"/><path d="M8 7c-3 3 4 10 7 8l2-2-3-2-1 1c-2-1-3-2-3-4L8 7z"/></svg></a><div class="sr-only" id="aviso" aria-live="polite"></div>
 
 
 <script>
@@ -1123,7 +1133,7 @@ function waLink(msg) { return CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsa
 
 function renderLinks() {
   const items = [
-    ["WhatsApp", waLink(mensagemEncomenda()), "(61) 99860-8284", true],
+    ["WhatsApp", waLink(mensagemEncomenda()), "Enviar mensagem", true],
     ["Instagram", CONFIG.instagram ? "https://instagram.com/" + CONFIG.instagram : "", CONFIG.instagram ? "@" + CONFIG.instagram : ""],
     ["TikTok", CONFIG.tiktok ? "https://www.tiktok.com/@" + CONFIG.tiktok : "", CONFIG.tiktok ? "@" + CONFIG.tiktok : ""],
     ["Loja na Shopee", CONFIG.shopee, "abrir"],
@@ -1139,7 +1149,7 @@ function renderLinks() {
 /* Todos os botões gerais de WhatsApp levam a encomenda atual */
 function atualizarLinksWhatsApp() {
   const wa = waLink(mensagemEncomenda());
-  if (wa) document.querySelectorAll("#nav-wa,.falar-agora,#links a.primary").forEach(a=>a.href=wa);
+  if (wa) document.querySelectorAll("#nav-wa,.falar-agora,.wa-float,#links a.primary").forEach(a=>a.href=wa);
 }
 
 const precoTexto = p => p.preco ? `${p.aPartir ? "a partir de " : ""}R$ ${p.preco}` : (p.status === "Em breve" ? "em breve" : "sob consulta");
@@ -2046,4 +2056,7 @@ document.getElementById('pedidoCustom').onsubmit=function(e){
  if(!a.value.trim()){a.value='';a.reportValidity();return}
  window.open(waLink('Olá, RAZAN Studio! Gostaria de um orçamento para impressão 3D.\n'+a.value.trim()+(b.value.trim()?'\nMedidas e quantidade: '+b.value.trim():'')),'_blank','noopener,noreferrer')
 }
-</script></body>
+</script><script>
+(()=>{const input=document.getElementById("busca-colecao"),nav=document.getElementById("atalhos"),status=document.getElementById("busca-status");if(!input||!nav||!status)return;const norm=v=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();function filter(){const q=norm(input.value),cards=[...nav.querySelectorAll(".pasta")];let n=0;for(const card of cards){card.hidden=!norm(card.textContent).includes(q);if(!card.hidden)n++}status.textContent=q?(n?n+" coleção(ões) encontrada(s).":"Nenhuma coleção encontrada."):"";}input.addEventListener("input",filter);new MutationObserver(()=>{input.parentElement.hidden=nav.hidden;if(!nav.hidden)filter()}).observe(nav,{attributes:true,attributeFilter:["hidden"],childList:true});input.parentElement.hidden=nav.hidden;filter();})();
+</script>
+</body>
